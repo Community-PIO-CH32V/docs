@@ -22,6 +22,19 @@ If you want to use a startup file that you explicitly placed in the project, tur
 
     board_build.use_builtin_startup_file = no
 
+If your startup file is in a folder that is not built by default, you can alternatively specify the path to it using e.g.
+
+.. code:: ini
+
+    board_build.startup = Startup/myStartup.S
+    ; same as this
+    board_build.startup = $PROJECT_DIR/Startup/myStartup.S
+
+
+If the given filepath is not already an absolute path, it will be resolved relative to the project directory (``$PROJECT_DIR``).
+
+This can be used to easily import projects from MounRiverStudio (MRS)'s folder structure.
+
 System / Startup Code
 ---------------------
 
