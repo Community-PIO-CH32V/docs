@@ -1,3 +1,5 @@
+sphinx>=7
+sphinx-rtd-theme>=2
 sphinx-copybutton
-sphinx-rtd-theme
 sphinxcontrib-jquery
+sphinx-reredirects

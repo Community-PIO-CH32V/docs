@@ -1,3 +1,0 @@
-Harmony LiteOS
-==============
-

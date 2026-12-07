@@ -1,0 +1,99 @@
+Arduino
+=======
+
+.. code:: ini
+
+   framework = arduino
+
+There are several Arduino cores for WCH's chips, each covering a different set of them. Every
+board has a default core; ``board_build.core`` selects another:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 40 42
+
+   * - ``board_build.core``
+     - Core
+     - Chips
+   * - ``openwch``
+     - `openwch/arduino_core_ch32 <https://github.com/openwch/arduino_core_ch32>`__, WCH's official core
+     - CH32V003, V006, V103, V203, V303, V307, V407, X035, L103 (default for these)
+   * - ``ch32-community``
+     - `ch32-community/arduino_core_ch32 <https://github.com/ch32-community/arduino_core_ch32>`__,
+       a community fork of WCH's core with more chips
+     - CH32V002, V006, M007, X033 (default for these), and the openwch chips
+   * - ``ch32v003``
+     - `arduino-wch32v003 <https://github.com/AlexanderMandera/arduino-wch32v003>`__
+     - CH32V003 (``genericCH32V003A4M6``, ``genericCH32V003J4M6``)
+   * - ``ch32v``
+     - `ArduinoCore-CH32V <https://github.com/Community-PIO-CH32V/ArduinoCore-CH32V>`__
+     - CH32V307 (``genericCH32V307RCT6``, ``genericCH32V307WCU6``)
+   * - ``uiap_hid``
+     - `UIAPduino HID core <https://github.com/tarosay/arduino_core_ch32>`__
+     - UIAPduino Pro Micro CH32V003, with USB HID and WebHID
+   * - ``ch32h4``
+     - `ArduinoCore-CH32H4 <https://github.com/Community-PIO-CH32V/ArduinoCore-CH32H4>`__
+     - CH32H417 (``ch32h417qeu6_evt_r0``)
+
+The *Frameworks* lists on :doc:`/hardware/boards` show which boards have Arduino support.
+
+.. code:: ini
+
+   [env:genericCH32V203C8T6]
+   platform = ch32v
+   board = genericCH32V203C8T6
+   framework = arduino
+   ; optional, openwch is the default for this chip
+   board_build.core = ch32-community
+
+The cores use the clock settings of the board (see :doc:`/usage/clock`) and, for the
+openwch and ch32-community cores, the board's flash and RAM sizes (see :doc:`/usage/memory`).
+
+USB with Adafruit TinyUSB
+-------------------------
+
+The openwch and ch32-community cores can use the `Adafruit TinyUSB <https://github.com/adafruit/Adafruit_TinyUSB_Arduino>`__
+library for USB devices (CDC serial, HID, MSC, MIDI, ...) on the chips with USB:
+
+.. code:: ini
+
+   board_build.core = openwch
+   build_flags = -D PIO_FRAMEWORK_ARDUINO_USBD
+
+See the `blinky-arduino-tinyusb <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/blinky-arduino-tinyusb>`__
+and `tinyusb-arduino <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/tinyusb-arduino>`__ examples.
+
+UIAPduino Pro Micro
+-------------------
+
+The ``uiap_hid`` core makes the CH32V003 a USB HID device (keyboard, mouse, WebHID) with the
+rv003usb software USB stack. The Arduino IDE's *Tools* menu options are ``platformio.ini``
+options:
+
+.. code:: ini
+
+   board = UIAPduino_Pro_Micro_CH32V003_v1dot4
+   framework = arduino
+   board_build.core = uiap_hid
+   board_build.uiap.usb = webhid     ; webhid | kbd | kbdweb | terminal | nousb
+   board_build.uiap.serial = none    ; none (UIAPSerial) | uart1 (HardwareSerial Serial)
+   board_build.uiap.pwm = default    ; default (TIM2 on pin 2) | remap3 (pins 9/15/16)
+   board_build.uiap.rtlib = none     ; none (ch32fun) | nano (newlib nano)
+
+To upload, hold the board's button while plugging it in; ``minichlink`` then reaches the
+USB bootloader. See the
+`webhid-arduino-uiapduino <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/webhid-arduino-uiapduino>`__ example.
+
+CH32H417
+--------
+
+The ``ch32h4`` core supports uploads over the network (``upload_protocol = espota``) and a
+LittleFS filesystem: files in the project's ``data/`` folder become an image with
+``pio run -t buildfs`` and are written with ``pio run -t uploadfs``. See
+:doc:`/usage/uploading`.
+
+Toolchain
+---------
+
+On Intel Macs, Arduino projects are built with the xPack GCC, because the linker of WCH's
+GCC 8 rejects the cores' linker scripts; see :doc:`/usage/toolchains`.
