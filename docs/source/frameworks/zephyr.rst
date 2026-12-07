@@ -107,6 +107,11 @@ The first build downloads Zephyr, the build tools (CMake, Ninja, dtc) and Zephyr
 installs Zephyr's Python packages; it takes several minutes, and needs ``git``. Later builds
 are fast.
 
+On Intel Macs, Zephyr is built with the xPack GCC, since WCH's GCC 8 does not know the
+instruction set names Zephyr passes (see :doc:`/usage/toolchains`). With the xPack GCC, Zephyr
+uses the toolchain's newlib-nano instead of its own picolibc, which does not compile against
+xPack's headers; on the CH32V003 that leaves less room (the blinky example uses 16.0 of 16 KB).
+
 Upload and debugging
 --------------------
 
