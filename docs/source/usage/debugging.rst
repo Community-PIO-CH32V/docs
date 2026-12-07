@@ -67,9 +67,10 @@ release build. VS Code's *Variables* panel has three lists:
 *Global*
    Read from the firmware's symbol table, not from GDB: only symbols marked as global are
    listed. Link-time optimization (LTO) turns globals that no other file uses into local
-   symbols, so debug builds are made without LTO (ch32fun turns it on for release builds only).
-   The openwch and UIAPduino Arduino cores use LTO in their own build scripts; there,
-   ``build_unflags = -flto`` brings the globals back.
+   symbols and removes the source file names from the symbol table, which empties the
+   *Static* list too. So debug builds are made without LTO (ch32fun turns it on for release
+   builds only). The openwch and UIAPduino Arduino cores use LTO in their own build scripts;
+   there, ``build_unflags = -flto`` brings the globals and statics back.
 *Static*
    The ``static`` variables of the current source file, also from the symbol table. The
    platform has GDB report files by their base name (``set filename-display basename``),
