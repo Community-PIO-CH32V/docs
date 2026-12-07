@@ -46,6 +46,40 @@ work as usual. Useful ones:
    debug_extra_cmds =
        set print pretty on
 
+Variables
+---------
+
+For the best view of the variables, build the debug build without optimization:
+
+.. code:: ini
+
+   debug_build_flags = -O0 -g3 -ggdb3
+
+This is the same as on PlatformIO's other platforms. PlatformIO's default for debug builds is
+``-Og -g2 -ggdb2``, which keeps the code small and fast, but lets the compiler remove
+variables. ``debug_build_flags`` only applies to debug sessions; ``pio run`` still builds the
+release build. VS Code's *Variables* panel has three lists:
+
+*Local*
+   The variables of the current function, from GDB. With ``-Og``, a variable whose value the
+   compiler does not need (e.g. one that is only ever incremented) is removed and missing from
+   the list. ``-O0`` keeps all of them; so does ``volatile`` on the variable.
+*Global*
+   Read from the firmware's symbol table, not from GDB: only symbols marked as global are
+   listed. Link-time optimization (LTO) turns globals that no other file uses into local
+   symbols, so debug builds are made without LTO (ch32fun turns it on for release builds only).
+   The openwch and UIAPduino Arduino cores use LTO in their own build scripts; there,
+   ``build_unflags = -flto`` brings the globals back.
+*Static*
+   The ``static`` variables of the current source file, also from the symbol table. The
+   platform has GDB report files by their base name (``set filename-display basename``),
+   which is how they are named in the symbol table. With two sources of the same name in
+   different folders (e.g. ``src/main.c`` and ``lib/foo/main.c``), the list shows the static
+   variables of both.
+
+Every variable can also be added to the *Watch* panel or shown by hovering over it in the
+editor; both ask GDB directly and work in all cases.
+
 Debug tools
 -----------
 

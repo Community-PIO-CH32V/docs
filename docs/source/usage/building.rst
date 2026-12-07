@@ -33,7 +33,9 @@ Link-time optimization
    board_build.use_lto = yes
 
 builds and links with ``-flto``, which usually makes the firmware smaller. It is off by
-default.
+default, except with ch32fun, which uses it for release builds as ch32fun's own Makefile does
+(``board_build.use_lto = no`` turns it off). Debug builds of ch32fun are made without LTO, so
+that the debugger can list the global variables (see :doc:`debugging`).
 
 Instruction set and floating point
 ----------------------------------
