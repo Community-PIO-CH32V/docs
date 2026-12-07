@@ -1,0 +1,13 @@
+/* wide tables (boards list) scroll instead of squeezing the columns */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+.wy-nav-content {
+    max-width: 1000px;
+}
+/* terminal captures */
+img.terminal {
+    border: 1px solid #444;
+    border-radius: 6px;
+}

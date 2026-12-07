@@ -1,0 +1,78 @@
+CH32H41x (Dual Core)
+====================
+
+The CH32H415, H416 and H417 have two cores: a QingKe V3F and a QingKe V5F. Each core runs
+its own firmware. The V3F starts first, sets up the clocks for both cores and then wakes the
+V5F, the faster of the two.
+
+One environment per core
+------------------------
+
+Each chip has two board definitions, e.g. ``genericCH32H417QEU6_V3F`` and
+``genericCH32H417QEU6_V5F``, and a project has one environment for each:
+
+.. code:: ini
+
+   [platformio]
+   default_envs = genericCH32H417QEU6_V3F, genericCH32H417QEU6_V5F
+
+   [env]
+   platform = ch32v
+   framework = noneos-sdk   ; or freertos, rt-thread
+   monitor_speed = 115200
+
+   [env:genericCH32H417QEU6_V3F]
+   board = genericCH32H417QEU6_V3F
+
+   [env:genericCH32H417QEU6_V5F]
+   board = genericCH32H417QEU6_V5F
+
+``src/`` is shared; the code tells the cores apart with the ``Core_V3F`` and ``Core_V5F``
+macros. Both firmwares must be uploaded: the V3F's waits for the V5F. ``pio run -t upload``
+with the ``default_envs`` above uploads both (in VS Code: choose the *Default* environment
+in the status bar, then *Upload*). See the examples
+`blinky-none-os-h41x-dual <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/blinky-none-os-h41x-dual>`__,
+`blinky-freertos-h41x-dual <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/blinky-freertos-h41x-dual>`__ and
+`hello-world-rt-thread-h41x-dual <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/hello-world-rt-thread-h41x-dual>`__.
+
+Clock
+-----
+
+The V3F sets up the PLL for both cores, so the clock is configured in the V3F environment
+(the V5F's ``f_cpu`` is only informative). ``board_build.f_cpu`` is the system clock,
+with ``board_build.clock_source = hsi+pll`` or ``hse+pll``:
+
+.. list-table::
+   :header-rows: 1
+
+   * - ``f_cpu``
+     - V5F
+     - V3F
+   * - ``400000000L`` (default)
+     - 400 MHz
+     - 100 MHz
+   * - ``480000000L``
+     - 240 MHz
+     - 120 MHz
+
+See :doc:`/usage/clock`.
+
+Debugging
+---------
+
+Each core is debugged from its own environment. OpenOCD (``wch-dual-core.cfg``) serves the
+V3F on GDB port 3333 and the V5F on port 3334; the platform picks the right one.
+
+Erasing
+-------
+
+``pio run -t erase`` uses ``wlink`` on these chips, also when uploads use OpenOCD: OpenOCD
+erases only the first 448 KB of the 960 KB flash, and a half-erased chip boot-loops.
+
+Arduino
+-------
+
+The Arduino core for the CH32H41x (``board_build.core = ch32h4``, board
+``ch32h417qeu6_evt_r0``) is a single-environment project. It supports uploads over the
+network (``upload_protocol = espota``) and a LittleFS filesystem (``pio run -t uploadfs``).
+See :doc:`/frameworks/arduino`.

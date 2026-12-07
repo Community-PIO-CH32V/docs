@@ -1,2 +1,0 @@
-TencentOS Lite-M
-================
