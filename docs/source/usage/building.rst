@@ -81,26 +81,66 @@ Build output
 Platform targets
 ----------------
 
-Besides ``upload``, the platform has these targets (``pio run -t <target>``, or in VS Code
-under *Project Tasks > <environment> > Platform*). Which ones exist depends on
-``upload_protocol``; see :doc:`uploading`.
+Besides PlatformIO's general tasks (*Build*, *Upload*, *Monitor*, *Clean*, ...), the platform
+adds its own. In VS Code they are in the PlatformIO sidebar under *Project Tasks >
+<environment> > Platform*; on the command line they are ``pio run -t <target>``.
+
+.. figure:: ../img/sidebar_pio_tasks.png
+   :alt: PlatformIO sidebar with the Platform tasks
+
+   The *Platform* tasks of an environment with ``upload_protocol = wch-link`` (the default) and
+   ``framework = ch32fun``.
+
+Which tasks appear depends on the environment's ``upload_protocol`` and ``framework``: each task
+uses the tool of the selected upload method, so that it works with the hardware that is
+connected. After changing ``upload_protocol`` or ``framework``, refresh the task list (the
+circular arrow at the top of *Project Tasks*).
 
 .. list-table::
    :header-rows: 1
+   :widths: 27 23 50
 
-   * - Target
-     - Function
-   * - ``size``
-     - Memory use of the firmware.
-   * - ``erase``
-     - Erase the chip's flash.
-   * - ``disable_flash_protection``, ``enable_flash_protection``, ``check_flash_protection``
-     - Read protection of the flash (OpenOCD, minichlink, ISP).
-   * - ``info``, ``reset``, ``reset_cfg``
-     - Show chip info, reset the chip, reset the option bytes (ISP).
-   * - ``sdi_printf``, ``disable_sdi_printf``
-     - Turn printf over the debug interface on and off in the probe (wlink), see :doc:`serial-output`.
-   * - ``sdi_printf_monitor``
-     - printf over the debug interface for ch32fun (minichlink), see :doc:`serial-output`.
-   * - ``buildfs``, ``uploadfs``
-     - LittleFS image from ``data/`` (Arduino ch32h4 core).
+   * - Task (VS Code)
+     - ``pio run -t``
+     - Shown when / what it does
+   * - Program Size
+     - ``size``
+     - Always. Memory use of the firmware per section.
+   * - Erase Flash
+     - ``erase``
+     - Always, except with ``espota``. Erases the whole flash with the tool of the upload
+       method (OpenOCD, wlink, minichlink; *Erase Flash (ISP)* with ``isp``). On the CH32H41x
+       it always uses wlink, see :doc:`/hardware/ch32h41x`.
+   * - Disable / Enable / Check Flash Protection
+     - ``disable_flash_protection``, ``enable_flash_protection``, ``check_flash_protection``
+     - ``wch-link`` (OpenOCD): all three. ``minichlink``: *Disable* and *Enable*. Turns the
+       read protection of the flash off (this erases the chip) or on.
+   * - Disable Flash Protection (ISP)
+     - ``disable_flash_protection``
+     - ``isp``. The same through the USB bootloader (``wchisp config unprotect``).
+   * - Device Info (ISP)
+     - ``info``
+     - ``isp``. Chip type, unique ID, flash protection and option bytes.
+   * - Reset Configuration Registers (ISP)
+     - ``reset_cfg``
+     - ``isp``. Resets the option bytes to their defaults.
+   * - Reset (ISP)
+     - ``reset``
+     - ``isp``. Resets the chip, so that it leaves the bootloader and runs the firmware.
+   * - Enable / Disable SDI Printf (NoneSDK)
+     - ``sdi_printf``, ``disable_sdi_printf``
+     - Always (with wlink, whatever the upload method). Switches the WCH-LinkE's serial port
+       between the UART pins and printf over the debug interface; see :doc:`serial-output`.
+   * - Monitor SDI Printf (ch32fun)
+     - ``sdi_printf_monitor``
+     - ``framework = ch32fun``, no framework, or ``upload_protocol = minichlink``. Shows
+       ch32fun's debug printf with ``minichlink -T``; see :doc:`serial-output`.
+   * - Build Filesystem Image / Upload Filesystem Image
+     - ``buildfs``, ``uploadfs``
+     - Arduino ``ch32h4`` core, when the sketch reserves a filesystem. A LittleFS image of
+       the ``data/`` folder; see :doc:`/frameworks/arduino`.
+
+For example, the same project with ``upload_protocol = isp`` shows *Device Info (ISP)*,
+*Disable Flash Protection (ISP)*, *Reset Configuration Registers (ISP)*, *Reset (ISP)* and
+*Erase Flash (ISP)* instead of the OpenOCD tasks, and with ``framework = noneos-sdk`` and
+``upload_protocol = wch-link`` there is no *Monitor SDI Printf (ch32fun)*.
