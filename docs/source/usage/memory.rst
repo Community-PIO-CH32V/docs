@@ -94,4 +94,5 @@ Arduino, ch32fun, Zephyr
 These bring their own linker scripts. The openwch and ch32-community Arduino cores take the
 flash and RAM sizes from ``board_upload.maximum_size`` and ``maximum_ram_size``, so the
 flash/RAM split works there too. ch32fun uses the sizes of the chip from its own linker
-script template; ``board_build.ldscript`` replaces it.
+script template; ``board_build.ldscript`` replaces it. Zephyr takes the flash size from
+``board_upload.maximum_size`` and the RAM size from its devicetree (see :doc:`/frameworks/zephyr`).

@@ -19,7 +19,9 @@ clock (e.g. ``SYSCLK_FREQ_144MHz_HSE``) and prints the result at the start of ev
      Macro: SYSCLK_FREQ_48MHz_HSI=48000000
 
 This applies to the NoneOS SDK, the RTOS frameworks and the Arduino cores. ch32fun and Zephyr
-set up the clock in their own way (``funconfig.h`` and the devicetree).
+set up the clock in their own way (``funconfig.h`` and the devicetree). With Zephyr, the
+platform sets the clock source of the devicetree from ``board_build.clock_source``; the
+frequency is Zephyr's (see :doc:`/frameworks/zephyr`).
 
 Clock sources
 -------------
