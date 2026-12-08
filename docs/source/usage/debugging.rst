@@ -81,6 +81,33 @@ release build. VS Code's *Variables* panel has three lists:
 Every variable can also be added to the *Watch* panel or shown by hovering over it in the
 editor; both ask GDB directly and work in all cases.
 
+FreeRTOS tasks
+--------------
+
+With ``framework = freertos`` and ``debug_tool = wch-link``, the debugger shows the FreeRTOS
+tasks as threads: in VS Code under *Call Stack*, in GDB with ``info threads``. Each task has its
+own registers and backtrace, e.g. a waiting task in ``vTaskDelay()`` called from its task
+function, and selecting it shows its variables. Tested on the CH32V307; not available for the
+two cores of the CH32H41x.
+
+The session first stops in ``vTaskStartScheduler()`` instead of ``main()``. Until the first
+``xTaskCreate()``, FreeRTOS has no current task, and WCH's OpenOCD then reports a current
+thread that does not exist (upstream OpenOCD has fixed this). VS Code takes that for the end of
+the program: the session no longer stops at breakpoints and cannot be paused. So avoid stopping
+before the tasks exist:
+
+- ``debug_init_break = tbreak main`` and breakpoints early in ``main()`` (before the first
+  ``xTaskCreate()``) run into this in VS Code.
+- With GDB on the command line (``pio debug --interface=gdb -- -x .pioinit``), these stops
+  work; GDB only reports a thread ``Remote target`` that exits.
+
+To debug the start of ``main()`` in VS Code, switch the task view off; the session then
+stops at ``main()`` again:
+
+.. code:: ini
+
+   board_debug.rtos = none
+
 Debug tools
 -----------
 
