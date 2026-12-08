@@ -83,7 +83,8 @@ On Intel Macs, WCH only has GCC 8, which falls short for some chips. These use x
   and CH570/572/584/585 (``zba``, ``zbb``, ``zbc``, ``zbs``). GCC 8 would leave them out,
   e.g. multiply in software;
 - the CH32V407/V467, whose SDK uses CSRs GCC 8's assembler does not know;
-- the Arduino framework, whose linker scripts and flags GCC 8's linker rejects.
+- the Arduino framework, whose linker scripts and flags GCC 8's linker rejects;
+- the Zephyr framework, which always builds with ``zicsr`` and ``zifencei`` in ``-march``.
 
 Everything else on Intel Macs keeps WCH's GCC 8, which has all their instructions including
 ``xw``. ``board_build.toolchain = wch`` or ``xpack`` always overrides the default.

@@ -78,7 +78,8 @@ Third-party boards
        Arduino core with USB HID and WebHID (``board_build.core = uiap_hid``, see :doc:`/frameworks/arduino`).
    * - `USB PDMon <https://github.com/dragonlock2/kicadboards/tree/main/breakouts/usb_pdmon>`__
      - ``usb_pdmon_ch32x035g8u6``
-     - CH32X035 USB PD monitor.
+     - CH32X035 USB PD monitor. No Zephyr support until Zephyr supports the CH32X035 (see
+       :doc:`/frameworks/zephyr`).
 
 Boards with CH5xx chips
 -----------------------
