@@ -89,7 +89,7 @@ The firmware is built for the sizes in ``board_upload.maximum_size`` and
      - 65536
 
 **The platform sets the chip's split to match.** Before an upload with ``upload_protocol =
-wch-link`` (or ``wlink``) or ``isp``, and before a debug session, it reads the split from the
+wch-link``, ``wlink``, ``minichlink`` or ``isp``, and before a debug session, it reads the split from the
 chip and, if it differs, changes it and resets the chip so that the new split takes effect.
 The upload then shows e.g.::
 
@@ -111,8 +111,12 @@ To leave the chip's split alone, e.g. when the option bytes are managed otherwis
 
 .. note::
    Newer CH32V30x lots also have a 128 KB flash + 192 KB RAM split. The platform cannot set it
-   (neither the WCH-Link nor the bootloader commands it uses can); set it with WCH's tools,
-   and ``board_upload.set_memory_split = no``. The CH32V4x7's split is not supported yet.
+   (neither the WCH-Link nor the bootloader commands it uses can); set it with WCH's tools or
+   ``minichlink -S 128 192``, and ``board_upload.set_memory_split = no``.
+
+   ``minichlink -S`` itself leaves the other option bytes (DATA0/1, write protection) erased
+   and invalid. The platform does not use it: it rewrites all option bytes, unchanged except
+   for the split. The CH32V4x7's split is not supported yet.
 
 Own linker script
 -----------------
