@@ -64,8 +64,9 @@ The chip does not start after uploading
 ---------------------------------------
 
 - ``hse`` or ``hse+pll`` without a crystal: use ``hsi+pll`` (:doc:`/usage/clock`).
-- CH32V20x/V30x with a non-default flash/RAM split: the sizes in the ``platformio.ini`` must match
-  the option bytes (:doc:`/usage/memory`).
+- CH32V20x/V30x with a flash/RAM split that does not match the firmware's: the platform sets it
+  before uploads with the WCH-Link, minichlink or the USB bootloader; with other upload protocols, or with
+  ``board_upload.set_memory_split = no``, set it yourself (:doc:`/usage/memory`).
 - With the USB bootloader: BOOT0 is still high, so the chip starts the bootloader again.
 
 Debugging stops in the wrong place or not at ``main``
