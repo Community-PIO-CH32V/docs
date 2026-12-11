@@ -49,8 +49,18 @@ set in the chip's option bytes:
    * - CH32V203RB, CH32V208
      - **160 + 32 KB** (default), 144 + 48 KB, 128 + 64 KB
 
+**The flash of a split is only its zero-wait part**, which the chip copies into fast memory at
+reset. The code flash goes on behind it, slower: 480 KB in all on the CH32V208 and the CH32V30x
+chips above, 224 KB on the CH32V203RB. A firmware may use all of it; code beyond the zero-wait
+part runs slower. The CH32V208 boards use 448 KB, like WCH's BLE projects (WCH's BLE library
+alone is about 144 KB; the last 32 KB are for data such as the bonding keys). The upload says
+when a firmware is larger than the zero-wait flash::
+
+   Note: the firmware (164644 bytes) is larger than the 128 KB of zero-wait flash; the code behind it runs slower.
+
 The firmware is built for the sizes in ``board_upload.maximum_size`` and
-``board_upload.maximum_ram_size``, by default the board's. For another split, set both:
+``board_upload.maximum_ram_size``, by default the board's. The RAM size decides the split; the
+flash size may be the split's or anything up to the code flash. For another split, set both:
 
 .. code:: ini
 
@@ -95,7 +105,8 @@ The upload then shows e.g.::
 
    Changed the chip's flash/RAM split from 256 KB flash + 64 KB RAM to 192 KB flash + 128 KB RAM
 
-Sizes that are none of the chip's splits stop the upload with an error (only a warning with
+A RAM size that is none of the chip's splits, or a flash size beyond the code flash, stops the
+upload with an error (only a warning with
 an own linker script, see below). With other upload protocols, the platform only prints which
 split the firmware needs; set it with WCH-LinkUtility, WCH's ISP tool or MounRiver Studio.
 
