@@ -129,8 +129,12 @@ To remove the protection (this erases the flash):
 
    pio run -t disable_flash_protection
 
-It works with ``wch-link``, ``minichlink`` and ``isp``. ``enable_flash_protection`` sets it, and
-with OpenOCD ``check_flash_protection`` shows the state.
+It works with ``wch-link``, ``wlink``, ``minichlink`` and ``isp``. ``enable_flash_protection``
+sets it, and with ``wch-link`` and ``wlink`` ``check_flash_protection`` shows the state.
+
+The chip loads its option bytes, which hold the protection, at reset. With ``wlink``,
+``enable_flash_protection`` therefore resets the chip after setting the protection, and then
+shows the state.
 
 Erasing
 -------
