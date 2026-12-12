@@ -117,14 +117,42 @@ Debug tools
    WCH's OpenOCD. Works with every chip. With the CH32H41x, each core has its own GDB port; see
    :doc:`/hardware/ch32h41x`.
 ``minichlink``
-   ch32fun's ``minichlink`` as a GDB server, for the 1-wire chips. Not as reliable as OpenOCD;
-   use it only if OpenOCD is not an option.
+   ch32fun's ``minichlink`` as a GDB server. It needs the WinUSB/libusb driver on the WCH-Link
+   (see :doc:`/usage/uploading`), with which WCH's OpenOCD does not work. Stepping,
+   breakpoints, watchpoints, register writes and the CSRs work. The differences to OpenOCD:
+
+   - Breakpoints are written into the flash (see below).
+   - Watchpoints are software watchpoints: GDB single-steps the program, which is slow.
+   - The firmware is flashed by the upload before the session (GDB's ``load`` works but is
+     slow).
 
 Breakpoints
 -----------
 
-The firmware runs from flash, so GDB uses the core's hardware breakpoints, of which there
-are only a few. If GDB cannot insert a breakpoint when continuing, delete some.
+The firmware runs from flash. With ``wch-link`` (OpenOCD), GDB uses the core's hardware
+breakpoints, of which there are only a few. If GDB cannot insert a breakpoint when
+continuing, delete some.
+
+``minichlink`` instead writes an ``ebreak`` instruction into the flash for each breakpoint,
+so there is no limit, and removes them when the session ends. If the session is cut off
+(minichlink killed, probe unplugged), they stay in the flash, and the firmware then stops
+at them without a debugger. The next upload or debug session writes the firmware again.
+
+Interrupt handlers
+------------------
+
+Breakpoints and stepping work in interrupt handlers, and stepping out of a handler
+continues in the interrupted code. The call stack shown in a handler is wrong, though, and
+*Step Out* (``finish``) does not return: GCC describes the return address of an interrupt
+handler as ``ra``, not ``mepc``. Where the handler interrupted the program is in ``mepc``:
+
+.. code:: text
+
+   (gdb) info symbol $mepc
+   work + 22 in section .text
+
+``$mcause`` gives the cause (``0x8000000c`` is interrupt 12, SysTick). Both debug tools show
+the CSRs.
 
 Peripheral registers
 --------------------
