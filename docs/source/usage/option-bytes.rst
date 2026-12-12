@@ -65,11 +65,11 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
      - all. ``hardware`` starts the independent watchdog at reset; it cannot be stopped.
    * - ``stop_reset``
      - ``no`` (default), ``yes``
-     - all except CH32V002–CH32V007, CH32M007, CH641, CH32H41x. ``yes``: entering Stop mode
-       resets the chip.
+     - all except CH32V002–CH32V007, CH32M007, CH641, CH32H41x, CH32X3x5. ``yes``: entering
+       Stop mode resets the chip.
    * - ``standby_reset``
      - ``no`` (default), ``yes``
-     - all except CH32H41x. ``yes``: entering Standby mode resets the chip.
+     - all except CH32H41x, CH32X3x5. ``yes``: entering Standby mode resets the chip.
    * - ``rst_mode``
      - ``reset_128us``, ``reset_1ms``, ``reset_12ms``, ``gpio``
      - CH32V002–CH32V007, CH32M007: the reset pin (PD7 on the CH32V003) with the given reset
@@ -77,10 +77,12 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
        CH32M007 with ``gpio``.
    * - ``rst_mode``
      - ``reset``, ``gpio``
-     - CH32X035: the reset pin (PA21, PC3 or PB7 by package) or a GPIO.
+     - CH32X035: the reset pin (PA21, PC3 or PB7 by package) or a GPIO. CH32X3x5: the
+       external reset pin on or off.
    * - ``start_mode``
      - ``user``, ``bootloader``
-     - CH32V002–CH32V007, CH32M007: start the firmware or the bootloader after a reset.
+     - CH32V002–CH32V007, CH32M007, CH32X3x5: start the firmware or the bootloader after a
+       reset.
    * - ``can_busoff``
      - ``fast`` (default), ``standard``
      - CH32L103, CH32V205: recovery from CAN bus-off, fast or by the CAN protocol.
@@ -89,7 +91,7 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
      - CH32V103: power-on reset time.
    * - ``usart_download``, ``usbfs_download``
      - ``yes`` (default), ``no``
-     - CH32H41x: the bootloader's keyless USART download and USBFS download.
+     - CH32H41x, CH32X3x5: the bootloader's keyless USART download and USBFS download.
    * - ``data0``, ``data1``
      - ``0x00``–``0xFF``
      - all. Free for the firmware, which reads them at ``0x1FFFF804`` and ``0x1FFFF806`` (or
@@ -99,7 +101,7 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
      - all. The whole USER byte, for bits without a name. The bits of the flash/RAM split
        (CH32V20x/V30x, CH32V4x7) stay as they are.
 
-The CH641, CH643 and CH32X3x5 have no reference manual with this chapter; for them only the
+The CH641 and CH643 have no reference manual with this chapter; for them only the
 settings above that all CH32 share are offered, and ``user`` for the rest. The CH5xx keep
 their configuration elsewhere (``wchisp config`` with ``upload_protocol = isp``) and are not
 supported by the task.
