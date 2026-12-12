@@ -1,7 +1,8 @@
 Option Bytes
 ============
 
-The CH32 chips keep a few settings in the user option bytes: whether the independent watchdog
+The CH32 chips keep a few settings in the user option bytes (the CH5xx have a configuration
+word instead, see `CH5xx configuration`_): whether the independent watchdog
 starts by itself, whether Stop and Standby mode reset the chip, the function of the reset pin
 and two bytes of user data (DATA0, DATA1). The chip loads them at reset.
 
@@ -104,8 +105,7 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
      - all. The whole USER byte, for bits without a name. The bits of the flash/RAM split
        (CH32V20x/V30x, CH32V4x7) and the CH641's reserved bits stay as they are.
 
-The CH5xx keep their configuration elsewhere (``wchisp config`` with ``upload_protocol = isp``)
-and are not supported by the task.
+The CH5xx have their own settings; see `CH5xx configuration`_ below.
 
 An unknown name or value stops the task with the list of what the chip has::
 
@@ -113,3 +113,65 @@ An unknown name or value stops the task with the list of what the chip has::
 
 Tested on the CH32V003 (wlink, minichlink), CH32V208 (wlink, minichlink; the split stays) and
 CH32X035 (wlink, minichlink).
+
+CH5xx configuration
+-------------------
+
+The CH5xx have no option bytes but a configuration word (USER_CFG) that only the USB
+bootloader can write. The same task sets it with wchisp, whatever the ``upload_protocol``.
+Put the chip into the bootloader first: hold the download pin (BOOT, PB22 on most CH58x
+boards) while connecting USB. The bootloader leaves after about 10 seconds without a command,
+so start the task right away::
+
+   Configuration:
+     USER_CFG = 0x4FFF0F4D  -> USER_CFG = 0x4FFF0F5D
+     rst_mode = reset
+     debug = no             -> debug = yes
+     iwdg = software
+     bootloader = yes
+     read_protection = yes
+   Written; the chip was reset to load it.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 48
+
+   * - Setting
+     - Values
+     - Chip families
+   * - ``debug``
+     - ``yes``, ``no``
+     - all. The 1-/2-wire debug interface for a WCH-Link. Many boards ship with it off, so a
+       probe cannot connect until it is turned on. On the CH570/CH572 ``read_protection``
+       decides this instead; on the CH565/CH569 it only works with ``rst_mode = gpio``.
+   * - ``rst_mode``
+     - ``reset``, ``gpio``
+     - all. The external reset pin (PB15 on the CH565/CH569) or a GPIO.
+   * - ``rst_pin``
+     - ``pa7``, ``pa8``
+     - CH570/CH572: which pin is the reset pin.
+   * - ``read_protection``
+     - ``yes``, ``no``
+     - all. ``yes``: a programmer cannot read the flash out.
+   * - ``bootloader``
+     - ``yes``, ``no``
+     - all. With ``no`` the USB bootloader is gone; only a debug probe can program the chip.
+   * - ``iwdg``
+     - ``software``, ``hardware``
+     - CH584/CH585, CH570/CH572. ``hardware`` starts the watchdog at reset.
+   * - ``lockup_reset``
+     - ``yes``, ``no``
+     - CH565/CH569: a core LOCKUP resets the chip.
+   * - ``ramx``
+     - ``32k``, ``64k``, ``96k``
+     - CH565/CH569: RAMX for high-speed DMA; the zero-wait ROM gets the rest (96, 64 or 32
+       KB).
+
+From the datasheets of the CH585/CH584, CH583/CH582/CH581, CH592/CH591, CH573/CH571,
+CH570/CH572 and CH569/CH565; the CH58x, CH59x and CH571/CH573 have the bits of the CH585
+without ``iwdg``. Tested on a CH585 and a CH573.
+
+The *Reset Configuration Registers (ISP)* task (``reset_cfg``) writes the chip's default
+configuration through the bootloader and is offered for every board with a bootloader, also
+when uploading with a probe: it is the way back when a configuration turned off the debug
+interface. On the CH585 the default is ``0x4FFF0FD5`` (debug on, reset pin off, readable).
