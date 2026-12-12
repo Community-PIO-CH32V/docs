@@ -62,7 +62,8 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
      - Chip families
    * - ``iwdg``
      - ``software`` (default), ``hardware``
-     - all. ``hardware`` starts the independent watchdog at reset; it cannot be stopped.
+     - all except CH641. ``hardware`` starts the independent watchdog at reset; it cannot be
+       stopped.
    * - ``stop_reset``
      - ``no`` (default), ``yes``
      - all except CH32V002–CH32V007, CH32M007, CH641, CH32H41x, CH32X3x5. ``yes``: entering
@@ -72,17 +73,19 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
      - all except CH32H41x, CH32X3x5. ``yes``: entering Standby mode resets the chip.
    * - ``rst_mode``
      - ``reset_128us``, ``reset_1ms``, ``reset_12ms``, ``gpio``
-     - CH32V002–CH32V007, CH32M007: the reset pin (PD7 on the CH32V003) with the given reset
+     - CH32V002–CH32V007, CH32M007, CH641: the reset pin (PD7 on the CH32V003, PA6 on the
+       CH641) with the given reset
        pulse length, or a GPIO. The CH32V003 ships with ``reset_12ms``, the CH32V007 and
        CH32M007 with ``gpio``.
    * - ``rst_mode``
      - ``reset``, ``gpio``
-     - CH32X035: the reset pin (PA21, PC3 or PB7 by package) or a GPIO. CH32X3x5: the
+     - CH32X035: the reset pin (PA21, PC3 or PB7 by package) or a GPIO. CH643: PC20 as reset
+       pin or GPIO. CH32X3x5: the
        external reset pin on or off.
    * - ``start_mode``
      - ``user``, ``bootloader``
-     - CH32V002–CH32V007, CH32M007, CH32X3x5: start the firmware or the bootloader after a
-       reset.
+     - CH32V002–CH32V007, CH32M007, CH641, CH32X3x5: start the firmware or the bootloader
+       after a reset.
    * - ``can_busoff``
      - ``fast`` (default), ``standard``
      - CH32L103, CH32V205: recovery from CAN bus-off, fast or by the CAN protocol.
@@ -99,12 +102,10 @@ From the "User option bytes" tables of WCH's reference manuals. Values are case-
    * - ``user``
      - ``0x00``–``0xFF``
      - all. The whole USER byte, for bits without a name. The bits of the flash/RAM split
-       (CH32V20x/V30x, CH32V4x7) stay as they are.
+       (CH32V20x/V30x, CH32V4x7) and the CH641's reserved bits stay as they are.
 
-The CH641 and CH643 have no reference manual with this chapter; for them only the
-settings above that all CH32 share are offered, and ``user`` for the rest. The CH5xx keep
-their configuration elsewhere (``wchisp config`` with ``upload_protocol = isp``) and are not
-supported by the task.
+The CH5xx keep their configuration elsewhere (``wchisp config`` with ``upload_protocol = isp``)
+and are not supported by the task.
 
 An unknown name or value stops the task with the list of what the chip has::
 
