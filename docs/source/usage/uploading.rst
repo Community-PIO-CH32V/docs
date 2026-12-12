@@ -136,6 +136,9 @@ The chip loads its option bytes, which hold the protection, at reset. With ``wli
 ``enable_flash_protection`` therefore resets the chip after setting the protection, and then
 shows the state.
 
+The other option bytes (watchdog, reset pin, user data) are set with the ``optionbytes`` task;
+see :doc:`option-bytes`.
+
 Erasing
 -------
 

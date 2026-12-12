@@ -119,6 +119,11 @@ circular arrow at the top of *Project Tasks*).
        *Enable*. Turns the read protection of the flash off (this erases the chip) or on.
        With ``wlink``, *Enable* resets the chip afterwards, so that the protection takes
        effect right away.
+   * - Set Option Bytes
+     - ``optionbytes`` (also ``fuses``)
+     - ``wch-link``, ``wlink`` and ``minichlink``, on the CH32 chips. Writes the
+       ``board_optionbytes.*`` settings (watchdog, reset pin, Stop/Standby reset, DATA0/DATA1)
+       and resets the chip; without settings it shows them. See :doc:`option-bytes`.
    * - Disable Flash Protection (ISP)
      - ``disable_flash_protection``
      - ``isp``. The same through the USB bootloader (``wchisp config unprotect``).
