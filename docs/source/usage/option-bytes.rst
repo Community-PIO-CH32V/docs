@@ -168,7 +168,7 @@ so start the task right away::
        KB).
 
 From the datasheets of the CH585/CH584, CH570/CH572 and CH569/CH565; the CH58x, CH59x and
-CH571/CH573 use the bits of the CH585 without ``iwdg``. Tested on a CH585.
+CH571/CH573 use the bits of the CH585 without ``iwdg``. Tested on a CH585 and a CH573.
 
 The *Reset Configuration Registers (ISP)* task (``reset_cfg``) writes the chip's default
 configuration through the bootloader and is offered for every board with a bootloader, also
