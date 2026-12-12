@@ -121,7 +121,8 @@ circular arrow at the top of *Project Tasks*).
        effect right away.
    * - Set Option Bytes
      - ``optionbytes`` (also ``fuses``)
-     - ``wch-link``, ``wlink`` and ``minichlink``, on the CH32 chips. Writes the
+     - ``wch-link``, ``wlink`` and ``minichlink`` on the CH32 chips; on the CH5xx through the
+       bootloader with any protocol. Writes the
        ``board_optionbytes.*`` settings (watchdog, reset pin, Stop/Standby reset, DATA0/DATA1)
        and resets the chip; without settings it shows them. See :doc:`option-bytes`.
    * - Disable Flash Protection (ISP)
@@ -132,7 +133,9 @@ circular arrow at the top of *Project Tasks*).
      - ``isp``. Chip type, unique ID, flash protection and option bytes.
    * - Reset Configuration Registers (ISP)
      - ``reset_cfg``
-     - ``isp``. Resets the option bytes to their defaults.
+     - Every board with a USB bootloader, whatever the ``upload_protocol``. Writes the default
+       option bytes (CH5xx: the default configuration) through the bootloader and resets the
+       chip. On the CH5xx this is the way back when the debug interface was turned off.
    * - Reset (ISP)
      - ``reset``
      - ``isp``. Resets the chip, so that it leaves the bootloader and runs the firmware.
@@ -150,6 +153,5 @@ circular arrow at the top of *Project Tasks*).
        the ``data/`` folder; see :doc:`/frameworks/arduino`.
 
 For example, the same project with ``upload_protocol = isp`` shows *Device Info (ISP)*,
-*Disable Flash Protection (ISP)*, *Reset Configuration Registers (ISP)*, *Reset (ISP)* and
-*Erase Flash (ISP)* instead of the OpenOCD tasks, and with ``framework = noneos-sdk`` and
+*Disable Flash Protection (ISP)*, *Reset (ISP)* and *Erase Flash (ISP)* instead of the OpenOCD tasks, and with ``framework = noneos-sdk`` and
 ``upload_protocol = wch-link`` there is no *Monitor SDI Printf (ch32fun)*.
