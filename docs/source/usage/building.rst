@@ -115,8 +115,10 @@ circular arrow at the top of *Project Tasks*).
        it always uses wlink, see :doc:`/hardware/ch32h41x`.
    * - Disable / Enable / Check Flash Protection
      - ``disable_flash_protection``, ``enable_flash_protection``, ``check_flash_protection``
-     - ``wch-link`` (OpenOCD): all three. ``minichlink``: *Disable* and *Enable*. Turns the
-       read protection of the flash off (this erases the chip) or on.
+     - ``wch-link`` (OpenOCD) and ``wlink``: all three. ``minichlink``: *Disable* and
+       *Enable*. Turns the read protection of the flash off (this erases the chip) or on.
+       With ``wlink``, *Enable* resets the chip afterwards, so that the protection takes
+       effect right away.
    * - Disable Flash Protection (ISP)
      - ``disable_flash_protection``
      - ``isp``. The same through the USB bootloader (``wchisp config unprotect``).
