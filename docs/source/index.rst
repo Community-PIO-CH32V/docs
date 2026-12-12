@@ -54,6 +54,7 @@ the chip's USB bootloader through ``wchisp``.
    usage/clock
    usage/memory
    usage/uploading
+   usage/option-bytes
    usage/debugging
    usage/serial-output
 
