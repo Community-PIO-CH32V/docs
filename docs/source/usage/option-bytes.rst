@@ -44,7 +44,9 @@ split does not run (see :doc:`memory`). Read protection has its own tasks (see
 :doc:`uploading`); the task refuses to write the option bytes of a read-protected chip.
 
 The task works with ``upload_protocol`` ``wlink``, ``wch-link`` (both through wlink) and
-``minichlink``.
+``minichlink``. Like the upload, it passes the ``upload_flags`` to wlink (with
+``upload_protocol = wlink``) and to minichlink, one argument per line or as ``--device=<serial>``,
+together with the board's ``board_upload.minichlink_flags``.
 
 Settings per chip family
 ------------------------
