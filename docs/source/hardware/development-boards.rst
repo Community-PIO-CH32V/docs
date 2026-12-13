@@ -56,6 +56,12 @@ LCSC, often together with a WCH-LinkE.
 
    CH32V307 EVT (SCDZ)
 
+The EVT boards of chips with a BOOT0 pin (such as the CH32V10x, V20x, V30x and L103) have
+BOOT0 and BOOT1 jumpers, or a *BOOT* button. Set both jumpers to GND to run the firmware:
+with BOOT0 at 3.3 V, the chip starts its USB bootloader after every reset instead. Uploads
+with the WCH-LinkE work in either position, so a firmware that uploads fine but never
+starts is often only a BOOT0 jumper. The CH32V00x chips have no BOOT0 pin.
+
 Third-party boards
 ------------------
 
