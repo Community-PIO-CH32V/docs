@@ -75,6 +75,10 @@ Third-party boards
    * - `Adafruit QT Py CH32V203 <https://www.adafruit.com/product/5996>`__
      - ``adafruit_qtpy_ch32v203``
      - Uploads through the USB bootloader (``isp``) by default: hold BOOT while plugging it in.
+   * - `Adafruit Metro CH32V407 / CH32V467 <https://github.com/ch32-community/arduino_core_ch32/tree/main/variants/CH32V4x7/ADAFRUIT_METRO>`__
+     - ``adafruit_metro_ch32v407``, ``adafruit_metro_ch32v467``
+     - Rev A, with Ethernet, USB high speed and TinyUF2. Arduino only (ch32-community core);
+       uploads as UF2 (``uf2``), see :doc:`/frameworks/arduino`.
    * - `BitTradeOne Suzuno32RV <https://www.github.com/verylowfreq/board_suzuno32rv>`__
      - ``suzuno32rv``
      - CH32V203; USB bootloader (``isp``) by default.
