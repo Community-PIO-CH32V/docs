@@ -61,6 +61,13 @@ soft-float version only for most chips). See SiFive's
 meaning of the letters. ``xw`` stands for WCH's own extra compressed instructions; see
 :doc:`toolchains`.
 
+.. warning::
+
+   With an RTOS (FreeRTOS, RT-Thread, Harmony LiteOS, TencentOS), WCH's ports do not save
+   the FPU registers on a task switch unless their own FPU option is set, which the platform
+   does not do yet: tasks would overwrite each other's floating-point registers. Use hardware
+   floating point only without an RTOS for now.
+
 Linker script and memory
 ------------------------
 

@@ -60,6 +60,8 @@ Upstream GCC does not know WCH's extensions, so the platform adapts the build:
 - WCH's ``mcpy`` instruction (used by the SDK's ``__MCPY()``) is emitted with an assembler macro.
 - ``printf`` is newlib-nano's, which is about 4 KB larger than WCH's ``libprintf``; on the
   CH32V003 with its 16 KB flash that matters.
+- ``<stdint.h>`` is included in every file, as WCH's ``<stdio.h>`` effectively does: code
+  written for WCH's toolchain often uses ``uint32_t`` and friends without including it.
 
 Defaults per host
 -----------------
