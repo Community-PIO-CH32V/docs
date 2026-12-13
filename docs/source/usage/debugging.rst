@@ -138,6 +138,26 @@ so there is no limit, and removes them when the session ends. If the session is 
 (minichlink killed, probe unplugged), they stay in the flash, and the firmware then stops
 at them without a debugger. The next upload or debug session writes the firmware again.
 
+Stepping out of a function
+--------------------------
+
+Except on the CH5xx and the CH32H41x, the firmware is built with ``-msave-restore``:
+functions save and restore their registers through the small helpers ``__riscv_save_N`` and
+``__riscv_restore_N`` of the compiler's library instead of their own instructions, which
+makes the firmware smaller. When a step
+leaves such a function, the debugger stops once in ``__riscv_restore_N``, which has no
+source; the next step continues in the calling function. *Step Over*, *Step Into* and *Step
+Out* (``finish``) otherwise work as usual.
+
+To step without that stop, build without the helpers (the firmware becomes a little bigger):
+
+.. code:: ini
+
+   build_unflags = -msave-restore
+
+``build_flags = -mno-save-restore`` does not work for this: the platform adds
+``-msave-restore`` after the project's flags, while ``build_unflags`` removes it at the end.
+
 Interrupt handlers
 ------------------
 
