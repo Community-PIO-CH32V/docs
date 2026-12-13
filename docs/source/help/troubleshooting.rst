@@ -67,7 +67,8 @@ The chip does not start after uploading
 - CH32V20x/V30x with a flash/RAM split that does not match the firmware's: the platform sets it
   before uploads with the WCH-Link, minichlink or the USB bootloader; with other upload protocols, or with
   ``board_upload.set_memory_split = no``, set it yourself (:doc:`/usage/memory`).
-- With the USB bootloader: BOOT0 is still high, so the chip starts the bootloader again.
+- BOOT0 is high (the BOOT0 jumper of an EVT board, or still held after a USB bootloader upload),
+  so the chip starts its bootloader after the reset: set BOOT0 to GND (:doc:`/hardware/development-boards`).
 
 Debugging stops in the wrong place or not at ``main``
 -----------------------------------------------------

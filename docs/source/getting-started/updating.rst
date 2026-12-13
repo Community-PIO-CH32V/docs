@@ -39,8 +39,9 @@ If an update leaves something broken, delete the platform and its packages, then
 everything is downloaded anew. On Windows, the folders are
 
 - ``C:\Users\<user>\.platformio\platforms\ch32v*``
-- ``C:\Users\<user>\.platformio\packages\framework-*ch*``, ``...\packages\toolchain-riscv*``
-  and ``...\packages\tool-openocd-riscv-wch``
+- ``C:\Users\<user>\.platformio\packages\framework-*ch*``, ``...\packages\toolchain-riscv*``,
+  ``...\packages\tool-openocd-riscv-wch``, ``...\packages\tool-wlink``, ``...\packages\tool-wchisp``
+  and ``...\packages\tool-minichlink``
 - ``C:\Users\<user>\.platformio\.cache``
 
 On Linux and macOS, ``~/.platformio/`` instead.
