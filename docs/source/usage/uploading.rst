@@ -23,6 +23,9 @@ How, is chosen with ``upload_protocol``:
    * - ``isp``
      - `wchisp <https://github.com/ch32-rs/wchisp>`__
      - The chip's USB bootloader, no probe
+   * - ``uf2``
+     - the platform
+     - A UF2 bootloader's USB drive (Adafruit Metro CH32V407/V467)
    * - ``espota``
      - ``espota.py`` of the Arduino core
      - Over the network (Arduino ch32h4 core)
@@ -93,6 +96,25 @@ Then release BOOT0 and reset the board to run the program. Further targets with 
 
 The CH32V003 and other chips without USB have no USB bootloader. Serial (UART) bootloaders
 are not supported.
+
+UF2 bootloader (``uf2``)
+------------------------
+
+Boards with a UF2 bootloader, such as the Adafruit Metro CH32V407/V467 with TinyUF2, show up
+as a USB drive in the bootloader. The build also writes ``firmware.uf2``, linked behind the
+bootloader, and ``upload_protocol = uf2`` (the default on these boards) copies it to the
+drive:
+
+1. If the bootloader's drive is not there yet, the upload resets the board through the
+   sketch's USB serial port at 1200 baud. Only a port with the board's own USB IDs is used.
+   Without a running sketch (a new board, or one that crashed), double-tap the board's
+   RESET button instead.
+2. It waits up to 15 seconds for the drive and copies the file there. It only takes a drive
+   whose ``INFO_UF2.TXT`` names this board (``Board-ID``), not the drive of another UF2
+   board that is plugged in.
+
+``upload_port`` can name the drive (``E:``, ``/media/user/METRO407``) or the serial port to
+reset through. The bootloader starts the firmware when it has written it.
 
 Network (``espota``)
 --------------------

@@ -21,7 +21,8 @@ board has a default core; ``board_build.core`` selects another:
    * - ``ch32-community``
      - `ch32-community/arduino_core_ch32 <https://github.com/ch32-community/arduino_core_ch32>`__,
        a community fork of WCH's core with more chips
-     - CH32V002, V006, M007, X033 (default for these), and the openwch chips
+     - CH32V002, V006, M007, X033, Adafruit Metro CH32V407/V467 (default for these), and
+       the openwch chips
    * - ``ch32v003``
      - `arduino-wch32v003 <https://github.com/AlexanderMandera/arduino-wch32v003>`__
      - CH32V003 (``genericCH32V003A4M6``, ``genericCH32V003J4M6``)
@@ -83,6 +84,30 @@ options:
 To upload, hold the board's button while plugging it in; ``minichlink`` then reaches the
 USB bootloader. See the
 `webhid-arduino-uiapduino <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/webhid-arduino-uiapduino>`__ example.
+
+Adafruit Metro CH32V407 / CH32V467
+----------------------------------
+
+The two Metro boards (``adafruit_metro_ch32v407``, ``adafruit_metro_ch32v467``) share the
+ch32-community core's ``CH32V4x7/ADAFRUIT_METRO`` variant: the same pins and a 25 MHz
+crystal, with a CH32V407RET6 or CH32V467RET6. They ship with the TinyUF2 bootloader in the
+first 32 KB of the flash, so sketches are linked at 0x8000 (480 KB) and uploaded as UF2
+(see :doc:`/usage/uploading`). ``Serial`` is USB CDC through TinyUSB; ``Serial1`` is on D0/D1.
+
+The CPU runs at 100 MHz, from the 200 MHz PLL with HCLK divided by 2, which ``Wire`` (the I3C
+controller in I2C mode) needs. 200 MHz works without ``Wire``:
+
+.. code:: ini
+
+   board = adafruit_metro_ch32v407
+   framework = arduino
+   ; optional, 100 MHz is the default
+   board_build.f_cpu = 200000000L
+
+A WCH-LinkE on SWIO (PA13) is needed for debugging and for installing the bootloader on a
+blank board; the variant's
+`README <https://github.com/ch32-community/arduino_core_ch32/tree/main/variants/CH32V4x7/ADAFRUIT_METRO>`__
+describes that and the ``Wire`` limits.
 
 CH32H417
 --------
