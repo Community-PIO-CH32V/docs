@@ -40,33 +40,64 @@ that the debugger can list the global variables (see :doc:`debugging`).
 Instruction set and floating point
 ----------------------------------
 
-``board_build.march`` and ``board_build.mabi`` are the ``-march`` and ``-mabi`` options.
-Each board sets them to what its core supports, but without hardware floating point. The
-chips with an FPU can use it by adding ``f`` to ``-march`` and using the ``ilp32f`` ABI, e.g.
-on the CH32V303/V305/V307/V317 (QingKe V4F):
+The CH32V303/V305/V307/V317 (QingKe V4F), the CH32X305/X315 (QingKe V3F) and both cores of
+the CH32H41x (V3F and V5F) have a single-precision floating-point unit. The boards build
+without it by default; ``board_build.floating_point`` switches it on:
 
 .. code:: ini
 
-   board_build.march = rv32imafcxw
-   board_build.mabi = ilp32f
+   board_build.floating_point = hard
 
-On chips whose ``-march`` has more extensions (e.g. ``rv32imac_zba_zbb_zbc_zbs_xw`` on the
-CH32H41x), insert the ``f`` the same way: ``rv32imafc_zba_zbb_zbc_zbs_xw``.
+.. list-table::
+   :header-rows: 1
+   :widths: 12 30 58
 
-``f`` in ``-march`` lets the compiler use the FPU instructions, ``ilp32f`` passes ``float``
-arguments in FPU registers. All code must be built with the same ``-mabi``, including
-precompiled libraries (e.g. WCH's Bluetooth and Ethernet libraries, which come in a
-soft-float version only for most chips). See SiFive's
+   * - Value
+     - ``-march`` / ``-mabi`` (CH32V307)
+     - Meaning
+   * - ``soft``
+     - ``rv32imacxw`` / ``ilp32``
+     - Default (the CH32H417 EVT board's default is ``hard``, as in its Arduino core). No
+       FPU instructions: the compiler calls library functions for ``float`` arithmetic.
+   * - ``softfp``
+     - ``rv32imafcxw`` / ``ilp32``
+     - FPU instructions, but ``float`` arguments and return values are still passed in
+       integer registers, as with ``soft``. This links with libraries built for ``soft``,
+       such as WCH's precompiled Bluetooth and Ethernet libraries.
+   * - ``hard``
+     - ``rv32imafcxw`` / ``ilp32f``
+     - FPU instructions, and ``float`` arguments in FPU registers, which saves the moves
+       between the two register files on each call. All code must be built this way:
+       libraries built for ``soft`` do not link (``can't link soft-float modules with
+       single-float modules``).
+
+``f`` in ``-march`` lets the compiler use the FPU instructions; ``-mabi`` says how ``float``
+values are passed. This is what ARM calls ``-mfloat-abi=soft/softfp/hard``. Each board lists
+its ``-march``/``-mabi`` pair with the FPU (``build.fpu`` in the board JSON), which is right
+for every toolchain of the platform: on the CH32X3x5 and CH32H41x the ``f`` goes into
+``rv32imac_zba_zbb_zbc_zbs_xw`` as ``rv32imafc_zba_zbb_zbc_zbs_xw``. On a chip without an
+FPU, ``softfp`` and ``hard`` stop the build with an error. Zephyr has its own option:
+``CONFIG_FPU=y`` in ``prj.conf``.
+
+With ch32fun, ``soft`` defines ``DISABLED_FLOAT``, as ch32fun's Makefile does with
+``ENABLE_FPU=0``: its startup code then leaves the FPU switched off.
+
+The FPU is off by default because it also costs code that uses no ``float`` at all. An
+interrupt handler that calls another function has to save the FPU registers that a call may
+change: all 32 with ``softfp`` (in the ``ilp32`` ABI none of them survive a call), 20 with
+``hard``. With an RTOS, each task's saved context is 132 bytes larger, so the task stacks may
+need to grow. In return, ``float`` arithmetic is many times faster than with ``soft``.
+
+With an RTOS (FreeRTOS, RT-Thread, Harmony LiteOS, TencentOS), the task switch saves the FPU
+registers whenever the code is built for the FPU (``softfp`` or ``hard``): the RTOS packages
+read the compiler's ``__riscv_flen`` macro. A project can still set the RTOS's own option
+(``ARCH_FPU``/``configENABLE_FPU`` for FreeRTOS, ``ARCH_RISCV_FPU`` for the others).
+
+``board_build.march`` and ``board_build.mabi`` set ``-march`` and ``-mabi`` directly, for
+anything else. See SiFive's
 `All Aboard, Part 1 <https://www.sifive.com/blog/all-aboard-part-1-compiler-args>`__ for the
 meaning of the letters. ``xw`` stands for WCH's own extra compressed instructions; see
 :doc:`toolchains`.
-
-.. warning::
-
-   With an RTOS (FreeRTOS, RT-Thread, Harmony LiteOS, TencentOS), WCH's ports do not save
-   the FPU registers on a task switch unless their own FPU option is set, which the platform
-   does not do yet: tasks would overwrite each other's floating-point registers. Use hardware
-   floating point only without an RTOS for now.
 
 Linker script and memory
 ------------------------
