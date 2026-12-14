@@ -82,6 +82,12 @@ FPU, ``softfp`` and ``hard`` stop the build with an error. Zephyr has its own op
 With ch32fun, ``soft`` defines ``DISABLED_FLOAT``, as ch32fun's Makefile does with
 ``ENABLE_FPU=0``: its startup code then leaves the FPU switched off.
 
+The FPU is off by default because it also costs code that uses no ``float`` at all. An
+interrupt handler that calls another function has to save the FPU registers that a call may
+change: all 32 with ``softfp`` (in the ``ilp32`` ABI none of them survive a call), 20 with
+``hard``. With an RTOS, each task's saved context is 132 bytes larger, so the task stacks may
+need to grow. In return, ``float`` arithmetic is many times faster than with ``soft``.
+
 With an RTOS (FreeRTOS, RT-Thread, Harmony LiteOS, TencentOS), the task switch saves the FPU
 registers whenever the code is built for the FPU (``softfp`` or ``hard``): the RTOS packages
 read the compiler's ``__riscv_flen`` macro. A project can still set the RTOS's own option
