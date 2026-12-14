@@ -11,10 +11,10 @@ How, is chosen with ``upload_protocol``:
    * - ``upload_protocol``
      - Tool
      - Hardware
-   * - ``wch-link`` (default)
+   * - ``wch-link`` (default on most boards)
      - WCH's OpenOCD
      - WCH-Link(E) on the debug interface
-   * - ``wlink``
+   * - ``wlink`` (default on the CH32V208)
      - `wlink <https://github.com/ch32-rs/wlink>`__
      - WCH-Link(E) on the debug interface
    * - ``minichlink``
@@ -39,7 +39,7 @@ the board supports (*AVAILABLE*).
 WCH-Link(E) with OpenOCD (``wch-link``)
 ---------------------------------------
 
-The default for nearly all boards. It writes the ``.elf`` file, verifies it and resets the chip:
+The default for nearly all boards, but not for the CH32V208. It writes the ``.elf`` file, verifies it and resets the chip:
 
 .. image:: ../img/term_upload.svg
    :class: terminal
@@ -48,6 +48,15 @@ The default for nearly all boards. It writes the ``.elf`` file, verifies it and 
 The probe's firmware must be recent; see :doc:`/hardware/wch-link`. If several probes are
 connected, OpenOCD takes the first one.
 
+WCH's OpenOCD programs only as much flash as the chip's ESIG register reports, and no
+configuration changes that. On the CH32V208, that is 160 KB of its 448 KB. A larger firmware
+(BLE firmware is about 200 KB) would only fail at the verify step, so the upload stops before
+that::
+
+   Error: the firmware is 209296 bytes, but WCH's OpenOCD (upload_protocol = wch-link) programs only the first 160 KB of the CH32V208WBU6. Use upload_protocol = wlink (the default for this board) or minichlink.
+
+That's why ``wlink`` is the default on the CH32V208 boards.
+
 wlink
 -----
 
@@ -55,7 +64,10 @@ wlink
 
    upload_protocol = wlink
 
-``wlink`` writes the ``.bin`` through the WCH-Link(E) without OpenOCD. It is also used for
+``wlink`` writes the ``.elf`` file through the WCH-Link(E) without OpenOCD. It is the default
+on the CH32V208, whose whole flash it can write (see above). Before writing, it resets the chip
+and keeps it halted. That way nothing the old firmware started keeps running during the upload:
+before, an Ethernet DMA that kept receiving wrote network packets into the new firmware. It is also used for
 ``pio run -t erase`` on the CH32H41x (see :doc:`/hardware/ch32h41x`) and for switching SDI
 printf on and off (see :doc:`serial-output`).
 
