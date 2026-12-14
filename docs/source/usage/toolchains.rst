@@ -91,6 +91,11 @@ On Intel Macs, WCH only has GCC 8, which falls short for some chips. These use x
 Everything else on Intel Macs keeps WCH's GCC 8, which has all their instructions including
 ``xw``. ``board_build.toolchain = wch`` or ``xpack`` always overrides the default.
 
+With ``board_build.gcc_version = 8`` set explicitly, WCH's GCC 8 also builds for the chips of the
+first point: the platform drops the ``z...`` extensions from ``-march`` (e.g.
+``rv32imafc_zba_zbb_zbc_zbs_xw`` becomes ``rv32imafcxw``), so the code runs without those
+instructions.
+
 Using a toolchain outside the platform
 --------------------------------------
 
