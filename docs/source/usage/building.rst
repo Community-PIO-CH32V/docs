@@ -79,6 +79,9 @@ for every toolchain of the platform: on the CH32X3x5 and CH32H41x the ``f`` goes
 FPU, ``softfp`` and ``hard`` stop the build with an error. Zephyr has its own option:
 ``CONFIG_FPU=y`` in ``prj.conf``.
 
+With ch32fun, ``soft`` defines ``DISABLED_FLOAT``, as ch32fun's Makefile does with
+``ENABLE_FPU=0``: its startup code then leaves the FPU switched off.
+
 With an RTOS (FreeRTOS, RT-Thread, Harmony LiteOS, TencentOS), the task switch saves the FPU
 registers whenever the code is built for the FPU (``softfp`` or ``hard``): the RTOS packages
 read the compiler's ``__riscv_flen`` macro. A project can still set the RTOS's own option
