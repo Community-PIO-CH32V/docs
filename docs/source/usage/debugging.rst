@@ -115,9 +115,8 @@ Debug tools
 
 ``wch-link`` (default)
    WCH's OpenOCD. Works with every chip. With the CH32H41x, each core has its own GDB port; see
-   :doc:`/hardware/ch32h41x`. On the CH32V208, OpenOCD can't program the flash above 160 KB
-   (see :doc:`/usage/uploading`). There, the upload (``wlink`` by default) writes the firmware
-   before the session starts, and breakpoints work in all of the flash.
+   :doc:`/hardware/ch32h41x`. On the CH32H41x, the upload (``wlink`` by default) writes the
+   firmware before the session starts, because GDB's ``load`` writes it in several parts.
 ``minichlink``
    ch32fun's ``minichlink`` as a GDB server. It needs the WinUSB/libusb driver on the WCH-Link
    (see :doc:`/usage/uploading`), with which WCH's OpenOCD does not work. Stepping,

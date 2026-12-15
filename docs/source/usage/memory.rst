@@ -54,8 +54,7 @@ reset. The code flash goes on behind it, slower: 480 KB in all on the CH32V208 a
 chips above, 224 KB on the CH32V203RB. A firmware may use all of it; code beyond the zero-wait
 part runs slower. The CH32V208 boards use 448 KB, like WCH's BLE projects (WCH's BLE library
 alone is about 144 KB; the last 32 KB are for data such as the bonding keys). WCH's OpenOCD
-writes only the first 160 KB of it, so these boards upload with ``wlink`` (see
-:doc:`uploading`). The upload says
+writes all of it with ``wch_riscv unfreeze`` (see :doc:`uploading`). The upload says
 when a firmware is larger than the zero-wait flash::
 
    Note: the firmware (164644 bytes) is larger than the 128 KB of zero-wait flash; the code behind it runs slower.
