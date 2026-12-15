@@ -48,14 +48,12 @@ The default for nearly all boards, but not for the CH32V208 and CH32H41x. It wri
 The probe's firmware must be recent; see :doc:`/hardware/wch-link`. If several probes are
 connected, OpenOCD takes the first one.
 
-WCH's OpenOCD programs only as much flash as the chip's ESIG register reports, and no
-configuration changes that. On the CH32V208, that is 160 KB of its 448 KB. A larger firmware
-(BLE firmware is about 200 KB) would only fail at the verify step, so the upload stops before
-that::
-
-   Error: the firmware is 209296 bytes, but WCH's OpenOCD (upload_protocol = wch-link) programs only the first 160 KB of the CH32V208WBU6. Use upload_protocol = wlink (the default for this board) or minichlink.
-
-That's why ``wlink`` is the default on the CH32V208 boards.
+WCH's OpenOCD normally programs only as much flash as the chip's ESIG register reports
+(160 KB of the CH32V208's 448 KB) or its own table says (900 KB of the CH32H41x's 960 KB).
+On these chips the upload and the debug server add ``wch_riscv unfreeze``, the option
+MounRiver Studio calls "non-zero wait area", so OpenOCD writes all of the flash.
+``wlink`` is still the default on the CH32V208: it resets the chip before writing (a running
+Ethernet DMA can otherwise write into the new firmware) and it is faster.
 
 On the CH32H41x, WCH's OpenOCD lets the chip run for half a second between two separate
 parts of an ``.elf`` file, with the firmware only half written. If that firmware switches
