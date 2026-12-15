@@ -61,7 +61,19 @@ Debugging
 ---------
 
 Each core is debugged from its own environment. OpenOCD (``wch-dual-core.cfg``) serves the
-V3F on GDB port 3333 and the V5F on port 3334; the platform picks the right one.
+V3F on GDB port 3333 and the V5F on port 3334; the platform picks the right one. The upload
+(``wlink`` by default) writes the firmware before the session starts.
+
+A reset halts both cores. When the V5F is debugged, the platform lets the V3F run on after
+the reset, because only the V3F can wake the V5F. The session then stops at ``main()`` of
+the V5F.
+
+Uploading
+---------
+
+``wlink`` is the default. ``upload_protocol = wch-link`` (OpenOCD) works too: on these chips
+the platform gives OpenOCD the ``.bin`` file at the firmware's start address, so uploading
+the V5F (from 0x10000) leaves the V3F's firmware in place. See :doc:`/usage/uploading`.
 
 Erasing
 -------
@@ -75,4 +87,5 @@ Arduino
 The Arduino core for the CH32H41x (``board_build.core = ch32h4``, board
 ``ch32h417qeu6_evt_r0``) is a single-environment project. It supports uploads over the
 network (``upload_protocol = espota``) and a LittleFS filesystem (``pio run -t uploadfs``).
+The sketch runs on the V5F, so ``pio debug`` debugs the V5F and stops at ``setup()``.
 See :doc:`/frameworks/arduino`.

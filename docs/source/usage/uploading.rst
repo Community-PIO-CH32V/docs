@@ -14,7 +14,7 @@ How, is chosen with ``upload_protocol``:
    * - ``wch-link`` (default on most boards)
      - WCH's OpenOCD
      - WCH-Link(E) on the debug interface
-   * - ``wlink`` (default on the CH32V208)
+   * - ``wlink`` (default on the CH32V208 and CH32H41x)
      - `wlink <https://github.com/ch32-rs/wlink>`__
      - WCH-Link(E) on the debug interface
    * - ``minichlink``
@@ -39,7 +39,7 @@ the board supports (*AVAILABLE*).
 WCH-Link(E) with OpenOCD (``wch-link``)
 ---------------------------------------
 
-The default for nearly all boards, but not for the CH32V208. It writes the ``.elf`` file, verifies it and resets the chip:
+The default for nearly all boards, but not for the CH32V208 and CH32H41x. It writes the ``.elf`` file, verifies it and resets the chip:
 
 .. image:: ../img/term_upload.svg
    :class: terminal
@@ -57,6 +57,14 @@ that::
 
 That's why ``wlink`` is the default on the CH32V208 boards.
 
+On the CH32H41x, WCH's OpenOCD lets the chip run for half a second between two separate
+parts of an ``.elf`` file, with the firmware only half written. If that firmware switches
+the clocks or goes to sleep (the Arduino core does both), writing the next part fails
+with ``Read-Protect Status Currently Enabled`` and the WCH-Link has to be unplugged. So
+on these chips the upload gives OpenOCD the ``.bin`` file, which is one piece, at the
+firmware's start address. ``wlink`` is still the default there: it is about ten times
+faster.
+
 wlink
 -----
 
@@ -65,7 +73,7 @@ wlink
    upload_protocol = wlink
 
 ``wlink`` writes the ``.elf`` file through the WCH-Link(E) without OpenOCD. It is the default
-on the CH32V208, whose whole flash it can write (see above). Before writing, it resets the chip
+on the CH32V208, whose whole flash it can write, and on the CH32H41x (see above). Before writing, it resets the chip
 and keeps it halted. That way nothing the old firmware started keeps running during the upload:
 before, an Ethernet DMA that kept receiving wrote network packets into the new firmware. It is also used for
 ``pio run -t erase`` on the CH32H41x (see :doc:`/hardware/ch32h41x`) and for switching SDI
