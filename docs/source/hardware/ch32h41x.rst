@@ -79,7 +79,8 @@ Erasing
 -------
 
 ``pio run -t erase`` uses ``wlink`` on these chips, also when uploads use OpenOCD: OpenOCD
-erases only the first 448 KB of the 960 KB flash, and a half-erased chip boot-loops.
+runs with ``page_erase`` here (so that uploads for the two cores keep each other's image),
+and in that mode its erase command reports success without erasing anything.
 
 Arduino
 -------
