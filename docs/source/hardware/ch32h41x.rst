@@ -68,12 +68,18 @@ A reset halts both cores. When the V5F is debugged, the platform lets the V3F ru
 the reset, because only the V3F can wake the V5F. The session then stops at ``main()`` of
 the V5F.
 
-With WCH's SDK, the V3F's startup copies ``main()`` and the code around it from flash into
-RAM. WCH's OpenOCD sets every breakpoint in RAM by writing an instruction into memory, so a
-breakpoint set before that copy is lost. A V3F session therefore first runs until the copy
-has reached ``main()`` (a watchpoint the platform sets and deletes again), and only then
-sets the breakpoint at ``main()``. Breakpoints in RAM code set during the session work
+With WCH's SDK, the V3F's startup copies ``main()`` and almost all other code from flash
+into RAM. WCH's OpenOCD sets every breakpoint in RAM by writing an instruction into memory,
+so a breakpoint set before that copy is lost. A V3F session therefore first runs to the end
+of the copy (the SDK's label ``_ram_code_loaded``, with a hardware breakpoint) and only then
+sets ``debug_init_break``. Breakpoints that already exist when the session restarts are
+written into the copied code again. Breakpoints in RAM code set during the session work
 normally.
+
+With an empty ``debug_init_break`` the session stays at the reset, inside the startup code
+(WCH's ``reset halt`` stops a few instructions after the reset vector, not always at the
+same one). A breakpoint in RAM code set from there is lost again by the copy; to stop in
+RAM code, run to ``_ram_code_loaded`` first (``thbreak *_ram_code_loaded``, ``continue``).
 
 Uploading
 ---------
