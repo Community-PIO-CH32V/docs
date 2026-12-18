@@ -35,6 +35,10 @@ board has a default core; ``board_build.core`` selects another:
    * - ``ch32h4``
      - `ArduinoCore-CH32H4 <https://github.com/Community-PIO-CH32V/ArduinoCore-CH32H4>`__
      - CH32H417 (``ch32h417qeu6_evt_r0``)
+   * - ``deqingsun``
+     - `DeqingSun/arduino_core_ch32 <https://github.com/DeqingSun/arduino_core_ch32>`__,
+       Deqing Sun's fork of WCH's core
+     - CH570, CH572 and CH573 (default for these)
 
 The *Frameworks* lists on :doc:`/hardware/boards` show which boards have Arduino support.
 
@@ -63,6 +67,24 @@ library for USB devices (CDC serial, HID, MSC, MIDI, ...) on the chips with USB:
 
 See the `blinky-arduino-tinyusb <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/blinky-arduino-tinyusb>`__
 and `tinyusb-arduino <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/tinyusb-arduino>`__ examples.
+
+CH570, CH572 and CH573
+----------------------
+
+Deqing Sun's fork of WCH's core is the only Arduino core for the CH572 and CH573 (the
+``genericCH572*`` and ``genericCH573*`` boards). The CH570 boards use its CH572 files: the
+CH570 is a CH572 without BLE. The core clocks the chips at 60 MHz, whatever the board's
+``f_cpu``, and has no ``LED_BUILTIN``. Its libraries:
+
+- ``SimpleUsbSerial``: USB CDC serial as ``SerialUSB``
+- ``CH572BlePeripheral``, ``CH573BlePeripheral``: BLE peripheral on WCH's TMOS stack (not on the CH570)
+- ``CH572RF``: WCH's proprietary 2.4 GHz RF protocol
+
+Sketches are uploaded over USB with WCH's bootloader (``upload_protocol = isp``; hold the boot
+button while plugging the board in, the bootloader leaves after a short time without a
+connection) or with a WCH-Link. See the
+`usb-serial-arduino-ch57x <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/usb-serial-arduino-ch57x>`__
+example.
 
 UIAPduino Pro Micro
 -------------------
