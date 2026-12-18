@@ -130,14 +130,37 @@ Debug tools
 Breakpoints
 -----------
 
-The firmware runs from flash. With ``wch-link`` (OpenOCD), GDB uses the core's hardware
-breakpoints, of which there are only a few. If GDB cannot insert a breakpoint when
-continuing, delete some.
+With ``wch-link``, WCH's OpenOCD decides per chip whether a breakpoint uses one of the core's
+few hardware breakpoints or is a software breakpoint, an ``ebreak`` instruction written into
+the firmware. GDB's choice (``break`` or ``hbreak``) makes no difference.
+
+Software breakpoints
+   CH32V003, CH32V002/004/005/006/007, CH32M007, CH32V103, CH32V203, CH565/569, CH571/573,
+   CH581/582/583 and the V3F core of the CH32H41x. OpenOCD writes the ``ebreak`` into the flash, so the probe
+   rewrites a flash page each time GDB inserts or removes the breakpoints, that is, at every
+   *Continue* and every stop. There is no limit on their number. On the CH32H41x V3F, only one
+   breakpoint in flash works per reset; see :doc:`/hardware/ch32h41x`.
+Hardware breakpoints
+   All other chips, e.g. the CH32V208, CH32V30x, CH32V4x7, CH32X035, CH32L103, CH570/572,
+   CH584/585, CH59x and the V5F core of the CH32H41x. There are only a few. If GDB cannot insert a breakpoint when
+   continuing, delete some. On the CH32V208, CH32V30x, CH32L103, CH643, CH586/587 and the
+   CH32H41x V5F, OpenOCD turns the fifth and further breakpoints into software breakpoints in
+   the flash.
+
+These rules come from WCH's OpenOCD v2.13 source; on a CH32V203, even ``hbreak`` puts an
+``ebreak`` into the flash.
 
 ``minichlink`` instead writes an ``ebreak`` instruction into the flash for each breakpoint,
 so there is no limit, and removes them when the session ends. If the session is cut off
 (minichlink killed, probe unplugged), they stay in the flash, and the firmware then stops
 at them without a debugger. The next upload or debug session writes the firmware again.
+
+SysTick while halted
+--------------------
+
+WCH's OpenOCD sets ``stoptime`` in the debug control register ``dcsr``, so the SysTick
+counter stops while the core is halted (on a CH32V203, it stayed the same for seconds).
+Delays, ``millis()`` and RTOS ticks therefore go on after *Continue* as if no time had passed.
 
 Stepping out of a function
 --------------------------
