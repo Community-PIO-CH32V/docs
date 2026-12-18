@@ -5,7 +5,7 @@ Supported Boards
 
 Every board below can be used with ``board = <ID>`` in the ``platformio.ini``.
 The *generic* boards stand for a bare chip in a given package; the others are
-development boards. There are 167 boards in total.
+development boards. There are 169 boards in total.
 
 *Upload* is the default ``upload_protocol`` (see :doc:`/usage/uploading`). Below each table,
 *Frameworks* lists the ``framework`` values the boards support. Flash and RAM are the sizes the
@@ -34,35 +34,35 @@ CH32V002 / V004 / V005 / V006 / V007, CH32M007
      - Generic CH32M007E8R6
      - CH32M007E8R6
      - 48 MHz
-     - 65 KB
+     - 62 KB
      - 8 KB
      - wch-link
    * - ``genericCH32M007E8U6``
      - Generic CH32M007E8U6 (outdated name, use genericCH32M007E8U7)
      - CH32M007E8U7
      - 48 MHz
-     - 65 KB
+     - 62 KB
      - 8 KB
      - wch-link
    * - ``genericCH32M007E8U7``
      - Generic CH32M007E8U7
      - CH32M007E8U7
      - 48 MHz
-     - 65 KB
+     - 62 KB
      - 8 KB
      - wch-link
    * - ``genericCH32M007G8R6``
      - Generic CH32M007G8R6
      - CH32M007G8R6
      - 48 MHz
-     - 65 KB
+     - 62 KB
      - 8 KB
      - wch-link
    * - ``genericCH32M007K8U7``
      - Generic CH32M007K8U7
      - CH32M007K8U7
      - 48 MHz
-     - 65 KB
+     - 62 KB
      - 8 KB
      - wch-link
    * - ``genericCH32V002A4M6``
@@ -310,7 +310,10 @@ CH32V003
      - 2 KB
      - wch-link
 
-Frameworks: NoneOS SDK, ch32fun, Arduino.
+Frameworks:
+
+- NoneOS SDK, ch32fun, Arduino: ``genericCH32V003A4M6``, ``genericCH32V003F4U6``, ``genericCH32V003J4M6``
+- NoneOS SDK, ch32fun, Arduino, Zephyr: ``UIAPduino_Pro_Micro_CH32V003_v1dot4``, ``ch32v003f4p6_evt_r0``, ``genericCH32V003F4P6``
 
 CH32V103
 --------
@@ -357,8 +360,9 @@ CH32V103
 
 Frameworks:
 
-- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun: ``genericCH32V103C6T6``, ``genericCH32V103C8T6``, ``genericCH32V103C8U6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun: ``genericCH32V103C6T6``, ``genericCH32V103C8U6``
 - NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino: ``genericCH32V103R8T6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Zephyr: ``genericCH32V103C8T6``
 
 CH32V203 / V208
 ---------------
@@ -378,14 +382,14 @@ CH32V203 / V208
      - `CH32V203C8T6-EVT-R0 <https://www.aliexpress.com/item/1005004895791296.html>`__
      - CH32V203C8T6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``suzuno32rv``
      - `BitTradeOne Suzuno32RV <https://www.github.com/verylowfreq/board_suzuno32rv>`__
      - CH32V203C8T6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - isp
    * - ``adafruit_qtpy_ch32v203``
@@ -399,28 +403,28 @@ CH32V203 / V208
      - Generic CH32V203C6T6
      - CH32V203C6T6
      - 144 MHz
-     - 32 KB
+     - 224 KB
      - 10 KB
      - wch-link
    * - ``genericCH32V203C6U6``
      - Generic CH32V203C6U6
      - CH32V203C6U6
      - 144 MHz
-     - 32 KB
+     - 224 KB
      - 10 KB
      - wch-link
    * - ``genericCH32V203C8T6``
      - Generic CH32V203C8T6
      - CH32V203C8T6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``genericCH32V203C8U6``
      - Generic CH32V203C8U6
      - CH32V203C8U6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``genericCH32V203CCT6``
@@ -434,106 +438,107 @@ CH32V203 / V208
      - Generic CH32V203F6P6
      - CH32V203F6P6
      - 144 MHz
-     - 32 KB
+     - 224 KB
      - 10 KB
      - wch-link
    * - ``genericCH32V203F6T6``
      - Generic CH32V203F6T6 (outdated name, use genericCH32V203F6P6)
      - CH32V203F6P6
      - 144 MHz
-     - 32 KB
+     - 224 KB
      - 10 KB
      - wch-link
    * - ``genericCH32V203F8P6``
      - Generic CH32V203F8P6
      - CH32V203F8P6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``genericCH32V203F8U6``
      - Generic CH32V203F8U6
      - CH32V203F8U6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``genericCH32V203G6U6``
      - Generic CH32V203G6U6
      - CH32V203G6U6
      - 144 MHz
-     - 32 KB
+     - 224 KB
      - 10 KB
      - wch-link
    * - ``genericCH32V203G8R6``
      - Generic CH32V203G8R6
      - CH32V203G8R6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``genericCH32V203K6T6``
      - Generic CH32V203K6T6
      - CH32V203K6T6
      - 144 MHz
-     - 32 KB
+     - 224 KB
      - 10 KB
      - wch-link
    * - ``genericCH32V203K8T6``
      - Generic CH32V203K8T6
      - CH32V203K8T6
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``genericCH32V203K8U7``
      - Generic CH32V203K8U7
      - CH32V203K8U7
      - 144 MHz
-     - 64 KB
+     - 224 KB
      - 20 KB
      - wch-link
    * - ``genericCH32V203RBT6``
      - Generic CH32V203RBT6
      - CH32V203RBT6
      - 144 MHz
-     - 128 KB
+     - 224 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V208CBU6``
      - Generic CH32V208CBU6
      - CH32V208CBU6
      - 144 MHz
-     - 128 KB
+     - 448 KB
      - 64 KB
-     - wch-link
+     - wlink
    * - ``genericCH32V208GBU6``
      - Generic CH32V208GBU6
      - CH32V208GBU6
      - 144 MHz
-     - 128 KB
+     - 448 KB
      - 64 KB
-     - wch-link
+     - wlink
    * - ``genericCH32V208RBT6``
      - Generic CH32V208RBT6
      - CH32V208RBT6
      - 144 MHz
-     - 128 KB
+     - 448 KB
      - 64 KB
-     - wch-link
+     - wlink
    * - ``genericCH32V208WBU6``
      - Generic CH32V208WBU6
      - CH32V208WBU6
      - 144 MHz
-     - 128 KB
+     - 448 KB
      - 64 KB
-     - wch-link
+     - wlink
 
 Frameworks:
 
 - NoneOS SDK: ``genericCH32V203CCT6``
 - NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun: ``genericCH32V203F6P6``, ``genericCH32V203F6T6``, ``genericCH32V203F8P6``, ``genericCH32V203F8U6``, ``genericCH32V203K6T6``, ``genericCH32V203K8T6``, ``genericCH32V203K8U7``, ``genericCH32V208CBU6``, ``genericCH32V208GBU6``, ``genericCH32V208RBT6``, ``genericCH32V208WBU6``
-- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino: ``adafruit_qtpy_ch32v203``, ``ch32v203c8t6_evt_r0``, ``genericCH32V203C6T6``, ``genericCH32V203C6U6``, ``genericCH32V203C8T6``, ``genericCH32V203C8U6``, ``genericCH32V203G6U6``, ``genericCH32V203G8R6``, ``genericCH32V203RBT6``, ``suzuno32rv``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino: ``adafruit_qtpy_ch32v203``, ``genericCH32V203C6T6``, ``genericCH32V203C6U6``, ``genericCH32V203C8U6``, ``genericCH32V203G6U6``, ``genericCH32V203G8R6``, ``genericCH32V203RBT6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Zephyr, Arduino: ``ch32v203c8t6_evt_r0``, ``genericCH32V203C8T6``, ``suzuno32rv``
 
 CH32V205
 --------
@@ -591,7 +596,7 @@ CH32V303 / V305 / V307 / V317
      - `CH32V307 EVT <https://www.aliexpress.com/item/1005004511264952.html>`__
      - CH32V307VCT6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V303CBT6``
@@ -612,21 +617,21 @@ CH32V303 / V305 / V307 / V317
      - Generic CH32V303RCT6
      - CH32V303RCT6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V303RCT7``
      - Generic CH32V303RCT7
      - CH32V303RCT7
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V303VCT6``
      - Generic CH32V303VCT6
      - CH32V303VCT6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V305CCT6``
@@ -661,49 +666,51 @@ CH32V303 / V305 / V307 / V317
      - Generic CH32V307RCT6
      - CH32V307RCT6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V307VCT6``
      - Generic CH32V307VCT6
      - CH32V307VCT6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V307WCU6``
      - Generic CH32V307WCU6
      - CH32V307WCU6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V317TCU6``
      - Generic CH32V317TCU6
      - CH32V317TCU6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V317VCT6``
      - Generic CH32V317VCT6
      - CH32V317VCT6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
    * - ``genericCH32V317WCU6``
      - Generic CH32V317WCU6
      - CH32V317WCU6
      - 144 MHz
-     - 256 KB
+     - 480 KB
      - 64 KB
      - wch-link
 
 Frameworks:
 
-- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun: ``genericCH32V303RBT6``, ``genericCH32V303RCT6``, ``genericCH32V303RCT7``, ``genericCH32V303VCT6``, ``genericCH32V305CCT6``, ``genericCH32V305FBP6``, ``genericCH32V305GBU6``, ``genericCH32V305RBT6``, ``genericCH32V317TCU6``, ``genericCH32V317VCT6``, ``genericCH32V317WCU6``
-- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino: ``ch32v307_evt``, ``genericCH32V303CBT6``, ``genericCH32V307RCT6``, ``genericCH32V307VCT6``, ``genericCH32V307WCU6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun: ``genericCH32V303RBT6``, ``genericCH32V303RCT6``, ``genericCH32V303RCT7``, ``genericCH32V305CCT6``, ``genericCH32V305GBU6``, ``genericCH32V305RBT6``, ``genericCH32V317TCU6``, ``genericCH32V317VCT6``, ``genericCH32V317WCU6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino: ``genericCH32V303CBT6``, ``genericCH32V307RCT6``, ``genericCH32V307WCU6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino, Zephyr: ``ch32v307_evt``, ``genericCH32V307VCT6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Zephyr: ``genericCH32V303VCT6``, ``genericCH32V305FBP6``
 
 CH32V407 / V467
 ---------------
@@ -719,6 +726,20 @@ CH32V407 / V467
      - Flash
      - RAM
      - Upload
+   * - ``adafruit_metro_ch32v407``
+     - `Adafruit Metro CH32V407 <https://github.com/ch32-community/arduino_core_ch32/tree/main/variants/CH32V4x7/ADAFRUIT_METRO>`__
+     - CH32V407RET6
+     - 100 MHz
+     - 480 KB
+     - 200 KB
+     - uf2
+   * - ``adafruit_metro_ch32v467``
+     - `Adafruit Metro CH32V467 <https://github.com/ch32-community/arduino_core_ch32/tree/main/variants/CH32V4x7/ADAFRUIT_METRO>`__
+     - CH32V467RET6
+     - 100 MHz
+     - 480 KB
+     - 200 KB
+     - uf2
    * - ``genericCH32V407KEU6``
      - Generic CH32V407KEU6
      - CH32V407KEU6
@@ -771,6 +792,7 @@ CH32V407 / V467
 
 Frameworks:
 
+- Arduino: ``adafruit_metro_ch32v407``, ``adafruit_metro_ch32v467``
 - NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS: ``genericCH32V407KEU6``, ``genericCH32V407RET6``, ``genericCH32V407WEU6``, ``genericCH32V467RET6``, ``genericCH32V467VET6``, ``genericCH32V467WEU6``
 - NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, Arduino: ``genericCH32V407VET6``
 
@@ -876,8 +898,7 @@ CH32X033 / X035
 Frameworks:
 
 - NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun: ``ch32x035c8t6_evt_r0``, ``ch32x035f8u6_evt_r0``, ``genericCH32X035C8T6``, ``genericCH32X035D8U6``, ``genericCH32X035F7P6``, ``genericCH32X035F8U6``, ``genericCH32X035G8R6``, ``genericCH32X035R8T6``
-- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino: ``ch32x035g8u6_evt_r0``, ``genericCH32X033F8P6``, ``genericCH32X035G8U6``
-- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Zephyr, Arduino: ``usb_pdmon_ch32x035g8u6``
+- NoneOS SDK, FreeRTOS, LiteOS, RT-Thread, TencentOS, ch32fun, Arduino: ``ch32x035g8u6_evt_r0``, ``genericCH32X033F8P6``, ``genericCH32X035G8U6``, ``usb_pdmon_ch32x035g8u6``
 
 CH32X305 / X315
 ---------------
@@ -1037,112 +1058,112 @@ CH32H415 / H416 / H417 (dual core)
      - 400 MHz
      - 912 KB
      - 896 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H415REU6``
      - Generic CH32H415REU6
      - CH32H415REU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H415REU6_V3F``
      - Generic CH32H415REU6 (V3F Master)
      - CH32H415REU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H415REU6_V5F``
      - Generic CH32H415REU6 (V5F Slave)
      - CH32H415REU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H416RDU6``
      - Generic CH32H416RDU6
      - CH32H416RDU6
      - 400 MHz
      - 480 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H416RDU6_V3F``
      - Generic CH32H416RDU6 (V3F Master)
      - CH32H416RDU6
      - 400 MHz
      - 480 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H416RDU6_V5F``
      - Generic CH32H416RDU6 (V5F Slave)
      - CH32H416RDU6
      - 400 MHz
      - 480 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417MEU6``
      - Generic CH32H417MEU6
      - CH32H417MEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417MEU6_V3F``
      - Generic CH32H417MEU6 (V3F Master)
      - CH32H417MEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417MEU6_V5F``
      - Generic CH32H417MEU6 (V5F Slave)
      - CH32H417MEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417QEU6``
      - Generic CH32H417QEU6
      - CH32H417QEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417QEU6_V3F``
      - Generic CH32H417QEU6 (V3F Master)
      - CH32H417QEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417QEU6_V5F``
      - Generic CH32H417QEU6 (V5F Slave)
      - CH32H417QEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417WEU6``
      - Generic CH32H417WEU6
      - CH32H417WEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417WEU6_V3F``
      - Generic CH32H417WEU6 (V3F Master)
      - CH32H417WEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
    * - ``genericCH32H417WEU6_V5F``
      - Generic CH32H417WEU6 (V5F Slave)
      - CH32H417WEU6
      - 400 MHz
      - 960 KB
      - 128 KB
-     - wch-link
+     - wlink
 
 Frameworks:
 

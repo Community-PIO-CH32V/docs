@@ -49,11 +49,21 @@ The probe's firmware must be recent; see :doc:`/hardware/wch-link`. If several p
 connected, OpenOCD takes the first one.
 
 WCH's OpenOCD normally programs only as much flash as the chip's ESIG register reports
-(160 KB of the CH32V208's 448 KB) or its own table says (900 KB of the CH32H41x's 960 KB).
-On these chips the upload and the debug server add ``wch_riscv unfreeze``, the option
+(64 KB of the CH32V203C8's 224 KB, 160 KB of the CH32V208's 448 KB) or its own table says
+(900 KB of the CH32H41x's 960 KB). Everything above is skipped (``no flash bank found for
+address ...``), and only the verify fails. On the chips whose boards use more flash than that
+(the CH32V203, CH32V208, CH32V30x with a flash/RAM split and the CH32H41x, see
+:doc:`memory`) the upload and the debug server add ``wch_riscv unfreeze``, the option
 MounRiver Studio calls "non-zero wait area", so OpenOCD writes all of the flash.
 ``wlink`` is still the default on the CH32V208: it resets the chip before writing (a running
 Ethernet DMA can otherwise write into the new firmware) and it is faster.
+
+A board of your own that raises ``board_upload.maximum_size`` above the ESIG size needs the
+same option:
+
+.. code:: ini
+
+   board_debug.openocd_unfreeze = yes
 
 On the CH32H41x, WCH's OpenOCD lets the chip run for half a second between two separate
 parts of an ``.elf`` file, with the firmware only half written. If that firmware switches

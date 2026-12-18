@@ -33,6 +33,24 @@ The CH32H41x and older SDK versions use WCH's linker scripts unchanged.
 
 The heap is the RAM between the end of the data and the stack; ``malloc`` uses it.
 
+Flash beyond the datasheet size
+-------------------------------
+
+The CH32V203F6 to CH32V203C8 have 224 KB of code flash, although their datasheets say 32 or
+64 KB (WCH's reference manual: "Code FLASH 224KB max, includes 0 wait and non-0 waiting
+areas"). Only the datasheet's 32 or 64 KB are zero-wait; code behind them runs slower. The
+boards use all 224 KB: a firmware that fits the zero-wait part is not affected, a larger one
+still runs. ``wlink`` and WCH's OpenOCD (with ``wch_riscv unfreeze``, see :doc:`uploading`)
+write all of it.
+
+To stay within the datasheet's flash, e.g. for a product, lower the size:
+
+.. code:: ini
+
+   [env:genericCH32V203C8T6]
+   board = genericCH32V203C8T6
+   board_upload.maximum_size = 65536
+
 Configurable flash/RAM split
 ----------------------------
 
@@ -51,11 +69,11 @@ set in the chip's option bytes:
 
 **The flash of a split is only its zero-wait part**, which the chip copies into fast memory at
 reset. The code flash goes on behind it, slower: 480 KB in all on the CH32V208 and the CH32V30x
-chips above, 224 KB on the CH32V203RB. A firmware may use all of it; code beyond the zero-wait
-part runs slower. The CH32V208 boards use 448 KB, like WCH's BLE projects (WCH's BLE library
-alone is about 144 KB; the last 32 KB are for data such as the bonding keys). WCH's OpenOCD
-writes all of it with ``wch_riscv unfreeze`` (see :doc:`uploading`). The upload says
-when a firmware is larger than the zero-wait flash::
+chips above, 224 KB on the CH32V203RB. The boards use all of it by default; a firmware that fits
+the zero-wait part runs at full speed, code beyond it runs slower. The CH32V208 boards use
+448 KB, like WCH's BLE projects (WCH's BLE library alone is about 144 KB; the last 32 KB are for
+data such as the bonding keys). WCH's OpenOCD writes all of it with ``wch_riscv unfreeze`` (see
+:doc:`uploading`). The upload says when a firmware is larger than the zero-wait flash::
 
    Note: the firmware (164644 bytes) is larger than the 128 KB of zero-wait flash; the code behind it runs slower.
 

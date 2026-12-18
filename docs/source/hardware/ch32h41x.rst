@@ -71,10 +71,15 @@ the V5F.
 With WCH's SDK, the V3F's startup copies ``main()`` and almost all other code from flash
 into RAM. WCH's OpenOCD sets every breakpoint in RAM by writing an instruction into memory,
 so a breakpoint set before that copy is lost. A V3F session therefore first runs to the end
-of the copy (the SDK's label ``_ram_code_loaded``, with a hardware breakpoint) and only then
+of the copy (the SDK's label ``_ram_code_loaded``, with a breakpoint in flash) and only then
 sets ``debug_init_break``. Breakpoints that already exist when the session restarts are
 written into the copied code again. Breakpoints in RAM code set during the session work
 normally.
+
+On the V3F, WCH's OpenOCD allows only one breakpoint in flash per reset, and the session
+uses it for ``_ram_code_loaded``. A breakpoint in the little code that stays in flash
+(the startup code and the interrupt vectors) then fails with ``THE ADDRESS DONOT SUPPORT
+ENABLE BREAKPOINT`` until the next reset.
 
 With an empty ``debug_init_break`` the session stays at the reset, inside the startup code
 (WCH's ``reset halt`` stops a few instructions after the reset vector, not always at the
