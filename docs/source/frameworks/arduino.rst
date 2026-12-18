@@ -39,6 +39,10 @@ board has a default core; ``board_build.core`` selects another:
      - `DeqingSun/arduino_core_ch32 <https://github.com/DeqingSun/arduino_core_ch32>`__,
        Deqing Sun's fork of WCH's core
      - CH570, CH572 and CH573 (default for these)
+   * - ``ch58x``
+     - `ElectronicCats/arduino-wch58x <https://github.com/ElectronicCats/arduino-wch58x>`__,
+       Electronic Cats' core
+     - CH582 and CH583 (default for these)
 
 The *Frameworks* lists on :doc:`/hardware/boards` show which boards have Arduino support.
 
@@ -84,6 +88,24 @@ Sketches are uploaded over USB with WCH's bootloader (``upload_protocol = isp``;
 button while plugging the board in, the bootloader leaves after a short time without a
 connection) or with a WCH-Link. See the
 `usb-serial-arduino-ch57x <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/usb-serial-arduino-ch57x>`__
+example.
+
+CH582 and CH583
+---------------
+
+Electronic Cats' core supports the CH582 and CH583 (the ``genericCH582F``, ``genericCH582M``
+and ``genericCH583M`` boards; the CH582 is the CH583 in smaller packages, with fewer pins). It
+is a small core on `ArduinoCore-API <https://github.com/arduino/ArduinoCore-API>`__ with WCH's
+SDK at 60 MHz:
+
+- ``LED_BUILTIN`` is PA1; ``Serial1`` is UART1 on PA9 (TX) and PA8 (RX). There is no ``Serial``
+  and no USB serial.
+- ``digitalWrite``/``digitalRead``, ``analogRead``/``analogWrite`` and ``delay`` are implemented; ``millis()`` and
+  ``micros()`` always return 0.
+- The pins are listed in the core's `README <https://github.com/ElectronicCats/arduino-wch58x>`__.
+
+Uploads work as on the CH57x, see the
+`blinky-arduino-ch58x <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/blinky-arduino-ch58x>`__
 example.
 
 UIAPduino Pro Micro
