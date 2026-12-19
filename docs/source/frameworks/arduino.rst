@@ -81,8 +81,11 @@ The CH581 isn't supported. The core clocks the chips at 60 MHz, whatever the boa
 ``f_cpu``, and has no ``LED_BUILTIN``. Its libraries:
 
 - ``SimpleUsbSerial``: USB CDC serial as ``SerialUSB`` (also on the CH58x)
-- ``CH572BlePeripheral``, ``CH573BlePeripheral``: BLE peripheral on WCH's TMOS stack (not on the CH570;
-  no BLE library for the CH58x yet)
+- ``CH573BlePeripheral``, ``CH58xBlePeripheral``: BLE peripheral with the BLEPeripheral API on WCH's
+  TMOS stack. After ``startBle()`` the stack runs ``loop()`` every 20 ms. See the
+  `ble-peripheral-arduino-ch58x <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/ble-peripheral-arduino-ch58x>`__
+  example.
+- ``CH572BlePeripheral``: the CH572's TMOS BLE stack with WCH's API (not on the CH570)
 - ``CH572RF``: WCH's proprietary 2.4 GHz RF protocol
 
 Sketches are uploaded over USB with WCH's bootloader (``upload_protocol = isp``; hold the boot
