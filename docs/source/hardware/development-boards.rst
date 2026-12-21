@@ -90,6 +90,12 @@ Third-party boards
      - ``usb_pdmon_ch32x035g8u6``
      - CH32X035 USB PD monitor. No Zephyr support until Zephyr supports the CH32X035 (see
        :doc:`/frameworks/zephyr`).
+   * - `XPU Labs Petros CH32V467 <https://www.analoglamb.com/products/petros-ch32v467-risc-v-dual-usb2-0-development-board>`__
+     - ``xpulabs_petros_ch32v467``
+     - CH32V467WEU6, 25 MHz crystal, Ethernet, two USB high speed ports. Uploads and debugs
+       through its on-board WCH-LinkE, whose serial port is USART1 (PA9/PA10, Arduino's
+       ``Serial``). Arduino uses the openwch core's CH32V407VET6 variant; only the pins of the
+       QFN68 package exist.
 
 Boards with CH5xx chips
 -----------------------
