@@ -17,7 +17,7 @@ board has a default core; ``board_build.core`` selects another:
      - Chips
    * - ``openwch``
      - `openwch/arduino_core_ch32 <https://github.com/openwch/arduino_core_ch32>`__, WCH's official core
-     - CH32V003, V006, V103, V203, V303, V307, V407, X035, L103 (default for these)
+     - CH32V003, V006, V103, V203, V303, V307, V407, V467, X035, L103 (default for these)
    * - ``ch32-community``
      - `ch32-community/arduino_core_ch32 <https://github.com/ch32-community/arduino_core_ch32>`__,
        a community fork of WCH's core with more chips
