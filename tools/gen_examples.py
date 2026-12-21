@@ -22,7 +22,7 @@ DESCRIPTIONS = {
     "ble-usb-cdc-ch58x": "Bluetooth LE peripheral with a USB CDC serial port on the CH58x.",
     "blinky-arduino": "Blinky with the openwch Arduino core, for many CH32 chips.",
     "blinky-arduino-ch32-community": "Blinky with the ch32-community Arduino core (V002, V006, M007, X033, ...).",
-    "blinky-arduino-ch32v003": "Blinky with the CH32V003 Arduino core.",
+    "blinky-arduino-ch32v003": "Blinky on the CH32V003 with the default Arduino core.",
     "blinky-arduino-ch32v307": "Blinky with the CH32V Arduino core on the CH32V307.",
     "blinky-arduino-tinyusb": "Blinky plus a USB CDC serial port through Adafruit TinyUSB (Arduino).",
     "blinky-ch32fun": "Blinky with ch32fun, for many chips.",
