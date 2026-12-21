@@ -14,7 +14,7 @@ available too.
      - Chips
    * - FreeRTOS
      - ``freertos``
-     - CH32V10x, V20x, V30x, V4x7, X035, X3x5, L103, CH643, CH32H41x (both cores), CH58x, CH585, CH59x
+     - CH32V002/004/005/006/007, CH32M007, CH32V10x, V20x, V30x, V4x7, X035, X3x5, L103, CH643, CH32H41x (both cores), CH58x, CH585, CH59x
    * - RT-Thread Nano
      - ``rt-thread``
      - CH32V10x, V20x, V30x, V4x7, X035, X3x5, L103, CH643, CH32H41x (both cores), CH58x, CH585, CH59x
@@ -25,7 +25,20 @@ available too.
      - ``tencent-os``
      - CH32V10x, V20x, V30x, V4x7, X035, X3x5, L103, CH643
 
-The CH32V003 and the other V00x chips have too little RAM for them; WCH has no port.
+The CH32V003 (2 KB RAM) is too small for them.
+
+CH32V002/004/005/006/007 and CH32M007
+-------------------------------------
+
+WCH has no RTOS port for these chips. The platform's FreeRTOS port is WCH's CH32X035 port,
+changed to save only the 16 registers of the RV32E core. With 4 to 8 KB RAM, use static
+allocation: with ``configSUPPORT_STATIC_ALLOCATION`` 1 and ``configSUPPORT_DYNAMIC_ALLOCATION`` 0
+in ``FreeRTOSConfig.h``, the firmware has no FreeRTOS heap at all. The
+`blinky-freertos-static-ch32v00x <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/blinky-freertos-static-ch32v00x>`__
+example does this; its two tasks, a queue and a software timer need 2.5 KB RAM in total.
+
+Write interrupt handlers with ``INT_STACK_IRQ_HANDLER(TIM2_IRQHandler) { ... }``, so that they
+run on the interrupt stack and the tasks' stacks can stay small.
 
 Configuration from the project
 ------------------------------
