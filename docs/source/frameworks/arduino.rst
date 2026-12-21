@@ -21,11 +21,8 @@ board has a default core; ``board_build.core`` selects another:
    * - ``ch32-community``
      - `ch32-community/arduino_core_ch32 <https://github.com/ch32-community/arduino_core_ch32>`__,
        a community fork of WCH's core with more chips
-     - CH32V002, V006, M007, X033, Adafruit Metro CH32V407/V467 (default for these), and
-       the openwch chips
-   * - ``ch32v003``
-     - `arduino-wch32v003 <https://github.com/AlexanderMandera/arduino-wch32v003>`__
-     - CH32V003 (``genericCH32V003A4M6``, ``genericCH32V003J4M6``)
+     - CH32V002, V006, M007, X033, CH32V003 in the A4M6 and J4M6 packages, Adafruit Metro
+       CH32V407/V467 (default for these), and the openwch chips
    * - ``uiap_hid``
      - `UIAPduino HID core <https://github.com/tarosay/arduino_core_ch32>`__
      - UIAPduino Pro Micro CH32V003, with USB HID and WebHID
@@ -40,8 +37,8 @@ board has a default core; ``board_build.core`` selects another:
 
 The *Frameworks* lists on :doc:`/hardware/boards` show which boards have Arduino support.
 
-The former ``ch32v`` core (ArduinoCore-CH32V) is no longer supported; on the CH32V307 use
-``openwch`` (the default) or ``ch32-community``.
+The former ``ch32v`` (ArduinoCore-CH32V) and ``ch32v003`` (arduino-wch32v003) cores are no
+longer supported; use ``openwch`` or ``ch32-community`` instead.
 
 .. code:: ini
 

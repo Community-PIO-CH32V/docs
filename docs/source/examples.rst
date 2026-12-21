@@ -118,7 +118,7 @@ Arduino
    Boards: ``genericCH32V003F4P6``, ``genericCH32V003J4M6``, ``genericCH32V002F4P6``, ``genericCH32V006F8P6``, ``genericCH32M007E8R6``, ``genericCH32X033F8P6`` and 6 more
 
 `blinky-arduino-ch32v003 <https://github.com/Community-PIO-CH32V/platform-ch32v/tree/develop/examples/blinky-arduino-ch32v003>`__
-   Blinky with the CH32V003 Arduino core.
+   Blinky on the CH32V003 with the default Arduino core.
 
    Boards: ``ch32v003f4p6_evt_r0``, ``genericCH32V003A4M6``
 
