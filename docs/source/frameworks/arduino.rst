@@ -26,9 +26,6 @@ board has a default core; ``board_build.core`` selects another:
    * - ``ch32v003``
      - `arduino-wch32v003 <https://github.com/AlexanderMandera/arduino-wch32v003>`__
      - CH32V003 (``genericCH32V003A4M6``, ``genericCH32V003J4M6``)
-   * - ``ch32v``
-     - `ArduinoCore-CH32V <https://github.com/Community-PIO-CH32V/ArduinoCore-CH32V>`__
-     - CH32V307 (``genericCH32V307RCT6``, ``genericCH32V307WCU6``)
    * - ``uiap_hid``
      - `UIAPduino HID core <https://github.com/tarosay/arduino_core_ch32>`__
      - UIAPduino Pro Micro CH32V003, with USB HID and WebHID
@@ -42,6 +39,9 @@ board has a default core; ``board_build.core`` selects another:
      - CH570, CH572, CH573, CH582 and CH583 (default for these)
 
 The *Frameworks* lists on :doc:`/hardware/boards` show which boards have Arduino support.
+
+The former ``ch32v`` core (ArduinoCore-CH32V) is no longer supported; on the CH32V307 use
+``openwch`` (the default) or ``ch32-community``.
 
 .. code:: ini
 
