@@ -94,8 +94,8 @@ Third-party boards
      - ``xpulabs_petros_ch32v467``
      - CH32V467WEU6, 25 MHz crystal, Ethernet, two USB high speed ports. Uploads and debugs
        through its on-board WCH-LinkE, whose serial port is USART1 (PA9/PA10, Arduino's
-       ``Serial``). Arduino uses the openwch core's CH32V407VET6 variant; only the pins of the
-       QFN68 package exist.
+       ``Serial``). Arduino uses the ch32-community core, at 100 MHz (the other frameworks:
+       200 MHz), see :doc:`/frameworks/arduino`.
 
 Boards with CH5xx chips
 -----------------------

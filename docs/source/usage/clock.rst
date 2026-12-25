@@ -38,6 +38,8 @@ Clock sources
    An external crystal through the PLL. More accurate, needed e.g. for USB on some chips and
    for Ethernet.
 
+Without PLL, the chip runs at the oscillator's frequency and ``f_cpu`` is ignored.
+
 Most boards default to ``hsi+pll`` at the chip's maximum frequency, so that a board without
 a crystal starts. The development boards with a crystal (e.g. ``ch32v307_evt``,
 ``ch32v203c8t6_evt_r0``) and the generic CH32V4x7 and CH32X3x5 definitions default to
@@ -96,6 +98,11 @@ list for the chip and stops the build with the allowed values if it is not one o
    * - CH56x
      - 15, 30, 60, 80, 96, 120 (``FREQ_SYS``)
      - 120
+
+The ch32-community Arduino core also has 100 MHz for the CH32V407/V467 (``hse+pll`` with a
+25 MHz crystal). The Adafruit Metro and XPU Labs Petros boards default to it there, because
+the core's ``Wire`` needs it (see :doc:`/frameworks/arduino`). The CH32V467's PSRAM works at
+100 and 200 MHz only.
 
 The CH32V407/V467, CH32X3x5 and CH32H41x only run from the PLL, so their clock source must
 be ``hsi+pll`` or ``hse+pll``.
