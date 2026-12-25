@@ -22,7 +22,7 @@ board has a default core; ``board_build.core`` selects another:
      - `ch32-community/arduino_core_ch32 <https://github.com/ch32-community/arduino_core_ch32>`__,
        a community fork of WCH's core with more chips
      - CH32V002, V006, M007, X033, CH32V003 in the A4M6 and J4M6 packages, Adafruit Metro
-       CH32V407/V467 (default for these), and the openwch chips
+       CH32V407/V467, XPU Labs Petros CH32V467 (default for these), and the openwch chips
    * - ``uiap_hid``
      - `UIAPduino HID core <https://github.com/tarosay/arduino_core_ch32>`__
      - UIAPduino Pro Micro CH32V003, with USB HID and WebHID
@@ -135,6 +135,28 @@ A WCH-LinkE on SWIO (PA13) is needed for debugging and for installing the bootlo
 blank board; the variant's
 `README <https://github.com/ch32-community/arduino_core_ch32/tree/main/variants/CH32V4x7/ADAFRUIT_METRO>`__
 describes that and the ``Wire`` limits.
+
+XPU Labs Petros CH32V467
+------------------------
+
+The board (``xpulabs_petros_ch32v467``) uses the ch32-community core's
+``CH32V4x7/XPULABS_PETROS_CH32V467`` variant, with all GPIOs of the QFN68 package.
+``Serial`` is USART1 (PA9/PA10), the serial port of the on-board WCH-LinkE.
+``LED_BUILTIN`` is the Ethernet socket's orange LED (PE8).
+
+Arduino runs the board at 100 MHz, which ``Wire`` (the I3C controller in I2C mode, PB11 SDA,
+PB10 SCL) needs; the other frameworks run it at 200 MHz. 200 MHz works without ``Wire``:
+
+.. code:: ini
+
+   board = xpulabs_petros_ch32v467
+   framework = arduino
+   ; optional, 100 MHz is the default
+   board_build.f_cpu = 200000000L
+
+The variant's
+`README <https://github.com/ch32-community/arduino_core_ch32/tree/main/variants/CH32V4x7/XPULABS_PETROS_CH32V467>`__
+has the pin table.
 
 CH32H417
 --------
