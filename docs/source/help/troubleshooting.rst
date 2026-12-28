@@ -60,6 +60,18 @@ Build: a board, framework or option from this documentation is unknown
 The installed platform is older than the documentation; update it
 (:doc:`/getting-started/updating`).
 
+Build on an Apple Silicon Mac: ``different Team IDs``
+-----------------------------------------------------
+
+.. code:: text
+
+   Library not loaded: @loader_path/libzstd.1.dylib
+   ... mapping process and mapped file (non-platform) have different Team IDs
+
+The first GCC 15 package for Apple Silicon had a library without WCH's signature, which macOS
+refuses to load. Update the platform (:doc:`/getting-started/updating`); the next build
+downloads the corrected toolchain.
+
 The chip does not start after uploading
 ---------------------------------------
 
