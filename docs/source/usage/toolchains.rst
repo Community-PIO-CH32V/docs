@@ -96,6 +96,36 @@ first point: the platform drops the ``z...`` extensions from ``-march`` (e.g.
 ``rv32imafc_zba_zbb_zbc_zbs_xw`` becomes ``rv32imafcxw``), so the code runs without those
 instructions.
 
+Instruction sets per toolchain
+------------------------------
+
+The platform passes the largest instruction set that the chip and the selected toolchain have in
+common. For the CH32V407/V467, the chips with the most extensions, and the Arduino
+framework or the NoneOS SDK, that is:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Toolchain
+     - ``-march``
+     - Vector code
+   * - WCH GCC 15
+     - ``rv32imac_zba_zbb_zbc_zbs_zve64x_zvl64b_zvbb_xw``
+     - yes; its C library also uses the bit manipulation instructions
+   * - xPack GCC 15
+     - ``rv32imac_zicsr_zifencei_zba_zbb_zbc_zbs_zve64x_zvl64b_zvbb``
+     - yes; the C library is built without vector and bit manipulation instructions
+   * - WCH GCC 12
+     - ``rv32imac_zba_zbb_zbc_zbs_xw``
+     - no
+   * - WCH GCC 8
+     - ``rv32imacxw``
+     - no; it cannot build the SDK of these chips either (see above)
+
+On Intel Macs, xPack is therefore the only toolchain with vector instructions, and the default
+for these chips. See :doc:`building` for the other frameworks
+and for setting ``-march`` yourself.
+
 Using a toolchain outside the platform
 --------------------------------------
 
