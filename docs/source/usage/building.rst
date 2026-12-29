@@ -174,8 +174,15 @@ instructions, because the vector version of the full ``libc.a`` contains such co
 precompiled with vector instructions are not covered. Do not use ``-pipe``, the assembler step fails with it.
 
 **LTO.** GCC 15 can stop with an *internal compiler error* when code with the intrinsics of
-``<riscv_vector.h>`` is built with ``-flto``, so leave ``-flto`` out in such projects. Plain C and
-C++ code is not affected.
+``<riscv_vector.h>`` is built with ``-flto`` (or with *target specific builtin not available*).
+Leave ``-flto`` out in such projects. The openwch Arduino core sets it by default; this turns it
+off:
+
+.. code:: ini
+
+   build_unflags = -flto
+
+Plain C and C++ code is not affected, and NMSIS-CH32V (below) turns it off for itself.
 
 **DSP and neural networks.** `NMSIS-CH32V <https://github.com/Community-PIO-CH32V/NMSIS-CH32V>`__
 has the functions of CMSIS-DSP and CMSIS-NN for RISC-V, with vector instructions:
