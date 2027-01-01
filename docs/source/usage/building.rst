@@ -93,6 +93,128 @@ registers whenever the code is built for the FPU (``softfp`` or ``hard``): the R
 read the compiler's ``__riscv_flen`` macro. A project can still set the RTOS's own option
 (``ARCH_FPU``/``configENABLE_FPU`` for FreeRTOS, ``ARCH_RISCV_FPU`` for the others).
 
+Vector instructions
+-------------------
+
+The CH32V407/V467 (QingKe V3V) have a vector unit: the RISC-V extensions ``Zve64x`` and
+``Zvbb``, with integers of 8 to 64 bits, 64-bit vector registers and no floating point (these
+chips have no scalar FPU either). Projects with the Arduino framework or the NoneOS SDK use it
+without any setting.
+
+GCC turns loops into vector code at ``-O2`` and ``-O3``. The default ``-Os`` hardly does, so a
+project that wants the speed has to ask for it:
+
+.. code:: ini
+
+   build_unflags = -Os
+   build_flags = -O3
+
+Speedup over ``-O3`` without vector instructions, measured on a CH32V467 at 200 MHz with WCH's
+GCC 15, for plain C and for the same function written with the intrinsics of
+``<riscv_vector.h>``:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Function
+     - Plain C
+     - Intrinsics
+   * - Dot product, 16-bit
+     - 5.9x
+     - 10.9x
+   * - FIR filter, 16-bit, 32 taps
+     - 5.8x
+     - 14.6x
+   * - Alpha blending, 8-bit
+     - 6.4x
+     - 12.1x
+   * - Threshold, 8-bit
+     - 8.9x
+     - 13.6x
+   * - Saturating addition, 16-bit
+     - 3.3x
+     - 13.9x
+   * - Addition, 32-bit
+     - 3.1x
+     - 4.5x
+
+Code without such loops (sorting, recursion, ``printf``, ``float`` arithmetic) runs about as
+fast as before.
+
+The platform also passes ``-mrvv-max-lmul=m4``, which lets GCC use groups of four vector
+registers. With GCC's default of a single 64-bit register, most of the gain is lost.
+``build_flags`` can set another value, e.g. ``-mrvv-max-lmul=m8``.
+
+**Interrupts.** GCC does not save the vector registers in interrupt handlers. The core can do
+it in hardware, into the first 1 KB of RAM, but this is off after a reset. The platform
+switches it on before ``main`` (``VCONTROL`` bit 0). Do not clear that bit: vector code in a
+handler then corrupts the interrupted code.
+
+**Core freeze.** The V3V core has a hardware bug: it freezes until the next interrupt when a
+result moves from a vector to an integer register (``vmv.x.s``, ``vcpop.m``, ``vfirst.m``) while
+a vector load and a following vector instruction are still queued, and a normal load comes soon
+after:
+
+.. code-block:: asm
+
+    vle32.v    v8, (a0)
+    vredsum.vs v8, v8, v1
+    vmv.x.s    a0, v8
+    lw         ra, 28(sp)
+
+GCC's vectorized loops mostly have enough instructions in between, but short sums without a loop
+can end like this. When an interrupt is active, such as a 1 ms system tick, the core goes on with
+the next one, so the bug shows only as a delay.
+
+A ``fence`` in front of the move avoids it, as WCH does in its own
+`neural network library <https://github.com/openwch/Qingke_RV_NN>`__. When the build may contain vector instructions, the
+platform has the assembler insert it everywhere: in compiled code, in intrinsics and in assembly
+(``builder/compat/v3v_fence.s``). It also links the toolchain's C library without vector
+instructions, because the vector version of the full ``libc.a`` contains such code (``clock()``). Libraries that come
+precompiled with vector instructions are not covered. Do not use ``-pipe``, the assembler step fails with it.
+
+**LTO.** GCC 15 can stop with an *internal compiler error* when code with the intrinsics of
+``<riscv_vector.h>`` is built with ``-flto`` (or with *target specific builtin not available*).
+Leave ``-flto`` out in such projects. The openwch Arduino core sets it by default; this turns it
+off:
+
+.. code:: ini
+
+   build_unflags = -flto
+
+Plain C and C++ code is not affected, and NMSIS-CH32V (below) turns it off for itself.
+
+**DSP and neural networks.** `NMSIS-CH32V <https://github.com/Community-PIO-CH32V/NMSIS-CH32V>`__
+has the functions of CMSIS-DSP and CMSIS-NN for RISC-V, with vector instructions:
+
+.. code-block:: ini
+
+    lib_deps = https://github.com/Community-PIO-CH32V/NMSIS-CH32V.git
+
+**RTOS.** The platform leaves the vector extensions out with FreeRTOS, RT-Thread, Harmony LiteOS
+and TencentOS. FreeRTOS's task switch does save the vector registers, but when interrupt
+handlers use vector instructions as well, tasks get wrong results. The other three have the
+saving switched off. The platform cannot see an RTOS that is added as a library to an Arduino
+project: take the extensions out with ``board_build.march`` (below) in that case.
+
+**Without a framework**, the vector extensions are left out too, because the project's own
+startup code has to enable the vector unit (``mstatus.VS``) and the stacking first.
+
+Choosing ``-march`` yourself
+----------------------------
+
+Each board lists everything its chip can do, and the platform takes out what the selected
+toolchain or framework cannot use (see :doc:`toolchains`). ``board_build.march`` replaces the
+result, e.g. to build for the CH32V467 without vector instructions:
+
+.. code:: ini
+
+   board_build.march = rv32imac_zba_zbb_zbc_zbs_xw
+
+The vector extensions in such a setting are kept for every framework and with GCC 12, where
+they may not work. The conversions for the toolchain still apply: xPack GCC gets no ``xw``, and
+WCH's GCC 8 no ``z...`` extensions.
+
 ``board_build.march`` and ``board_build.mabi`` set ``-march`` and ``-mabi`` directly, for
 anything else. See SiFive's
 `All Aboard, Part 1 <https://www.sifive.com/blog/all-aboard-part-1-compiler-args>`__ for the
